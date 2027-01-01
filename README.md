@@ -35,6 +35,8 @@ The README inside the release ZIP covers activities, controls, updates and troub
 
 The [native plugin code](Live/plugins), [launcher and installer](release), [build instructions](BUILDING.md) and [file comparison](BUILD-CHECK.md) are here on the main branch. All 17 launcher files match the V1.0 ZIP. All 41 active native plugins compile. 35 match V1.0 byte for byte. Two use a replacement guest counter and four other builds differ. See the comparison for details and the outstanding penthouse billiards test.
 
+The [tower and Beach Club entrance files](tower) include the four V1.0 geometry patches, three sign textures and an offline package check. **The Windows download already includes all seven files.**
+
 The original V1.0 tag predates this source snapshot. This checkout does not include game files, playable media packs, prebuilt dependencies or private development history. Third-party components retain their [original terms](NOTICES.md). The project owner’s license selection for the original source is pending.
 
 ## Support Legendary

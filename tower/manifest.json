@@ -1,0 +1,45 @@
+{
+  "shells": [
+    {
+      "file": "entrance/nm_38_casino_entrnace_sign_01_cln.zdr",
+      "patch": "entrance--nm_38_casino_entrnace_sign_01_cln.zdr.patch",
+      "patch_sha256": "9566c910f19f2910f18dfbdeac1f281fb2d1e86c083b9a989cf6912a94658db4",
+      "from": "base",
+      "from_sha256": "8bc29e2c52a224b7df601f82f5f1650d66301462c5bda62f51db75b7f886b8d0",
+      "sha256": "acaf9d9aefe99b7978786e4c9f52fa14be0c1bd6a82b5be5356d6fd044ba51a1",
+      "size": 2631392
+    },
+    {
+      "file": "entrance/nm_38_startingbox_dtl.zdr",
+      "patch": "entrance--nm_38_startingbox_dtl.zdr.patch",
+      "patch_sha256": "fa0b235ff3675b29616414886b80899b0d5032507aa4628713fc5e30ec9612e3",
+      "from": "base",
+      "from_sha256": "7dcfa53d32c2645881f569d11b53d9c7ebb1e1af2fed48e2e29c87ec2da6e422",
+      "sha256": "dd91f30834ba8e465ccd2a72fece15d7d9002ed425bea5634b63b5d116f1654f",
+      "size": 2444560
+    },
+    {
+      "file": "stream/nm_38_casino_entrnace_sign_01_cln.zdr",
+      "patch": "stream--nm_38_casino_entrnace_sign_01_cln.zdr.patch",
+      "patch_sha256": "d563e3f8318926eb0858060d43f7a70a4e241a73db409f6f9f5a8df715e602bd",
+      "from": "base",
+      "from_sha256": "8bc29e2c52a224b7df601f82f5f1650d66301462c5bda62f51db75b7f886b8d0",
+      "sha256": "2964cac50514668365e9e8ca6796c9130e5d42130f1caa4db8474224954007e0",
+      "size": 78624
+    },
+    {
+      "file": "stream/nm_38_startingbox_dtl.zdr",
+      "patch": "stream--nm_38_startingbox_dtl.zdr.patch",
+      "patch_sha256": "03cb3e2c457c30a2205e62a0229677e9134fb146ca4af884e0510430fbe0d926",
+      "from": "base",
+      "from_sha256": "7dcfa53d32c2645881f569d11b53d9c7ebb1e1af2fed48e2e29c87ec2da6e422",
+      "sha256": "48a911b8fe3df8c234ff8734c21159a61fd99a4d7938d0d83f00bd0dbdeba17f",
+      "size": 671776
+    }
+  ],
+  "textures": {
+    "finishes/ttdb_maps_5_7.ttpf/ffff7d5cb8bc0fdd.tex": "2a6e25389aa981aac7c8be14ac8977f21f1b3ad0ad76cef53d0fa1aa60af428e",
+    "finishes/ttdb_maps_5_7.ttpf/ffffa282f931a28d.tex": "e127735b98d1cf11648773365eff9ca311290ed68a561f4afe3a332206be8fee",
+    "finishes/ttdb_maps_5_7.ttpf/ffffafcab4b86d7d.tex": "4ad0b67b0af309c7c94e36b6767001a2e87589763a14b0bf9584ec097856e036"
+  }
+}

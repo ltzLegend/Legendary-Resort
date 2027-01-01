@@ -42,6 +42,6 @@ The first command checks the full ZIP hash, the launcher files and all 41 active
 
 ## Scope
 
-The code checkout does not assemble a complete game or asset pack. Use the original release for media, compiled assets, runtime dependencies, data patches and the files needed by setup. The data pipeline for producing the art and the private development history are outside this source snapshot. The three older base plugins are superseded in normal play by the active versions in `resort/mods`. Their historical builds have not been matched to independent source snapshots. Third-party runtime sources and terms are documented in [NOTICES](NOTICES.md).
+The code checkout does not assemble a complete game or asset pack. The [tower kit](tower) contains four geometry patches, three sign textures and a tool to check or stage them against an existing package. Use the original release for remaining media, compiled assets, runtime dependencies, data patches and setup files. The data pipeline for producing the art and the private development history are outside this source snapshot. The three older base plugins are superseded in normal play by the active versions in `resort/mods`. Their historical builds have not been matched to independent source snapshots. Third-party runtime sources and terms are documented in [NOTICES](NOTICES.md).
 
 Keep saves, account information, game files, personal paths and unredacted diagnostic logs out of public issues and pull requests.
