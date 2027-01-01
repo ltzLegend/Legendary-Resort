@@ -10,7 +10,7 @@ Check back here for release updates and installation instructions. You’ll need
 
 ## First launch on Windows
 
-**Set aside at least 30 minutes for your first visit.** Our Windows test was still running after 20 minutes. Setup time depends on your drive, graphics settings and how many files you already have. After extracting the release, leave at least **30 GB free**, plus room for the optional shader cache.
+**Set aside at least 30 minutes for your first visit.** On our test PC, it took about 26 minutes to get from choosing the game files to the launch step. That included about 17 minutes for the optional shader copy. The game still needs time to load after that. Setup time depends on your drive, graphics settings and how many files you already have. After extracting the release, leave at least **30 GB free**, plus room for the optional shader cache.
 
 - **If you copy the cache**, use one from this PC with matching graphics settings. The installer shows how much space it needs before you confirm. Our test had **340,088 files** to copy and needed **15.62 GiB extra**. Your numbers will vary.
 - **If you press Enter to skip the optional copy**, the game prepares shaders locally. That first load alone can take around 25 minutes.
