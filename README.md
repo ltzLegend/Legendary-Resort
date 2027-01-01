@@ -8,6 +8,10 @@ Welcome to Legendary, a single-player resort mod. Take a seat at the blackjack t
 
 Check back here for release updates and installation instructions. You’ll need your own copy of the base game.
 
+## Support Legendary
+
+If you’d like to support development, you can [buy me a coffee ☕](https://buymeacoffee.com/nureflectic). Contributions are always optional.
+
 Thanks for following the project and for helping us test Legendary.
 
 — Legend & the team
