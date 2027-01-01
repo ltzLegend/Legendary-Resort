@@ -1,0 +1,2 @@
+vicerpf 0.7.0, the archive tool, built for Linux x64 from its public source (tag v0.7.0, unchanged).
+MIT licence and notices: base/App/sdk/vicerpf/LICENSE and THIRD_PARTY_NOTICES.md.

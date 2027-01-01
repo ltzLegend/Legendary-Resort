@@ -1,0 +1,22 @@
+// ---- a barber at work: the hands go round the head in front of him, scissors in the right one, a comb in the left one
+/// The game's own movement of somebody who trims a hedge; without the big shears it is just what a barber does.
+const SNIP: (&str, &str) = ("ambient@scenarios@stand@hedgeclippers@male_a@average@base", "base"); const SCISSORS: u64 = 0x31B9052C15151BF5; const COMB: u64 = 0xAF706B5368FCAA38;
+struct Cutter { phase: u8, since: Instant, tools: [Id; 2], next: Instant, looked: Instant, n: u32 }
+impl Cutter {
+    fn new() -> Cutter { Cutter { phase: 0, since: Instant::now(), tools: [Id::default(); 2], next: Instant::now(), looked: Instant::now(), n: 0 } }
+    fn go(&mut self, p: u8) { self.phase = p; self.since = Instant::now(); }
+    fn drop(&mut self) { for t in &mut self.tools { erase(t, DELETE); } }
+    /// One look at him. `work`: somebody sits in his chair. True when he has just put his tools down and may do something else.
+    fn step(&mut self, who: Id, at: V, look: [f32; 2], work: bool, set: &Settings) -> bool {
+        let (d, c) = (joaat(SNIP.0) as u64, joaat(SNIP.1) as u64); let Id(a, b) = who; let ms = self.since.elapsed().as_millis();
+        if self.phase == 0 { if !work || !clip::ready(d) || !have(SCISSORS) || !have(COMB) { return false } call(FREEZE, &[a, b, 0]); call(CLEAR, &[a, b, 1, 0]); self.go(1); return false }
+        if self.phase == 1 { if ms < 130 { return false } let p = world([at[0] + look[0] * 0.16, at[1] + look[1] * 0.16, at[2]]); call(SET_POS, &[a, b, xy(p), f(p[2] + 1.0), 0, 0, 0, f(-1.0)]); call(HEADING, &[a, b, f(heading(look))]); clip::play(who, d, c, clip::How { flags: clip::LOOP, upper: false, into: 0.4, out: 0.4, from: (self.n as f32 * 0.37) % 1.0, pace: 0.9, ms: -1 }); self.n += 1;
+            for (k, (key, bone)) in [(SCISSORS, "PH_R_Hand"), (COMB, "PH_L_Hand")].into_iter().enumerate() { if self.tools[k].valid() { continue } let mut e = Id::default(); let w = world(at); if unsafe { spawnObject(key, Xyz(w[0], w[1], w[2] + 1.0, 0.0), &mut e) } == 0 || !e.valid() { continue } call(TOUCH, &[e.0, e.1, 0, 0, 0]); call(MISSION, &[e.0, e.1, 1, 1]);
+                let n = raw(BONE, &[a, b, joaat(bone) as u64]).map_or(-1, |r| r[0] as u32 as i32); call(TIE, &[e.0, e.1, a, b, n as u32 as u64, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1]); self.tools[k] = e; }
+            self.looked = Instant::now(); self.go(2); return false }
+        if !work && ms > 1500 { clip::end(who, d, c, 0.4); self.drop(); self.go(0); return true }
+        if self.looked.elapsed().as_millis() > 900 { self.looked = Instant::now(); if !clip::playing(who, d, c) { if set.say { log("a barber stands still"); } self.go(1); } }
+        if self.next.elapsed().as_millis() > 1900 + (mix(self.n, 3) % 2600) as u128 { self.next = Instant::now(); self.n += 1; noise("barber/scissors", [at[0], at[1] + 0.8, at[2] + 1.3], 7.0, 0.30 * set.sound, false); }
+        false
+    }
+}

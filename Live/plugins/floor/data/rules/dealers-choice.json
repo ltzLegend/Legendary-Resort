@@ -1,0 +1,167 @@
+{
+ "id": "dealers-choice",
+ "title": "Dealer's Choice",
+ "cabinet": "Big Wheel",
+ "type": "lines",
+ "reels": 5,
+ "rows": 3,
+ "wild": "WILD",
+ "lines": [
+  [ 1, 1, 1, 1, 1 ],
+  [ 0, 0, 0, 0, 0 ],
+  [ 2, 2, 2, 2, 2 ],
+  [ 0, 1, 2, 1, 0 ],
+  [ 2, 1, 0, 1, 2 ],
+  [ 0, 0, 1, 0, 0 ],
+  [ 2, 2, 1, 2, 2 ],
+  [ 1, 0, 0, 0, 1 ],
+  [ 1, 2, 2, 2, 1 ],
+  [ 0, 1, 1, 1, 0 ],
+  [ 2, 1, 1, 1, 2 ],
+  [ 1, 0, 1, 0, 1 ],
+  [ 1, 2, 1, 2, 1 ],
+  [ 0, 1, 0, 1, 0 ],
+  [ 2, 1, 2, 1, 2 ],
+  [ 1, 1, 0, 1, 1 ],
+  [ 1, 1, 2, 1, 1 ],
+  [ 0, 0, 2, 0, 0 ],
+  [ 2, 2, 0, 2, 2 ],
+  [ 0, 2, 2, 2, 0 ] ],
+ "pays": {
+  "DOLLY": [ 550, 1650, 5500 ],
+  "DICE": [ 330, 1100, 3300 ],
+  "C100": [ 220, 660, 2200 ],
+  "C50": [ 170, 500, 1650 ],
+  "C25": [ 140, 390, 1100 ],
+  "A": [ 65, 220, 660 ],
+  "K": [ 65, 220, 660 ],
+  "Q": [ 45, 140, 550 ],
+  "J": [ 45, 140, 550 ],
+  "T": [ 30, 110, 440 ]
+ },
+ "bonus": {
+  "symbol": "WHEEL",
+  "reels": [ 0, 2, 4 ],
+  "maxChain": 3,
+  "wheel": [
+   {
+    "label": "LEGEND",
+    "tier": 3
+   },
+   {
+    "label": "50",
+    "credits": 50,
+    "weight": 8
+   },
+   {
+    "label": "x2",
+    "mult": 2,
+    "weight": 5
+   },
+   {
+    "label": "100",
+    "credits": 100,
+    "weight": 10
+   },
+   {
+    "label": "250",
+    "credits": 250,
+    "weight": 8
+   },
+   {
+    "label": "ENCORE",
+    "tier": 1
+   },
+   {
+    "label": "75",
+    "credits": 75,
+    "weight": 8
+   },
+   {
+    "label": "x3",
+    "mult": 3,
+    "weight": 4
+   },
+   {
+    "label": "500",
+    "credits": 500,
+    "weight": 6
+   },
+   {
+    "label": "150",
+    "credits": 150,
+    "weight": 9
+   },
+   {
+    "label": "HEADLINER",
+    "tier": 2
+   },
+   {
+    "label": "200",
+    "credits": 200,
+    "weight": 9
+   },
+   {
+    "label": "x5",
+    "mult": 5,
+    "weight": 2
+   },
+   {
+    "label": "1000",
+    "credits": 1000,
+    "weight": 2
+   },
+   {
+    "label": "125",
+    "credits": 125,
+    "weight": 9
+   },
+   {
+    "label": "OPENER",
+    "tier": 0
+   },
+   {
+    "label": "300",
+    "credits": 300,
+    "weight": 7
+   },
+   {
+    "label": "x2",
+    "mult": 2,
+    "weight": 5
+   },
+   {
+    "label": "750",
+    "credits": 750,
+    "weight": 4
+   },
+   {
+    "label": "x10",
+    "mult": 10,
+    "weight": 1
+   } ]
+ },
+ "strips": [
+  [ "J", "C25", "A", "Q", "T", "C100", "T", "C50", "WHEEL", "Q", "DOLLY", "A", "WHEEL", "Q", "J", "DICE", "C25", "K", "K", "DOLLY", "C50", "J", "A", "K", "Q", "Q", "J", "C100", "C50", "C25", "T", "A", "C50", "WHEEL", "C25", "DICE", "C100", "T", "A", "T", "WHEEL", "T", "J", "J", "K", "DICE", "K", "Q" ],
+  [ "C100", "Q", "C50", "DICE", "A", "J", "Q", "J", "T", "Q", "WILD", "J", "DOLLY", "Q", "DICE", "T", "DICE", "K", "A", "T", "K", "T", "C100", "J", "C50", "A", "C100", "C25", "Q", "Q", "K", "DOLLY", "C50", "C25", "T", "C25", "C25", "C50", "J", "A", "T", "J", "K", "A", "K" ],
+  [ "DOLLY", "Q", "WHEEL", "K", "T", "T", "DICE", "C100", "C50", "T", "Q", "C50", "J", "A", "K", "C100", "C50", "C25", "WHEEL", "C100", "T", "J", "C50", "A", "T", "DICE", "C25", "Q", "C25", "J", "J", "Q", "WILD", "K", "A", "Q", "A", "A", "WHEEL", "K", "Q", "C25", "J", "DOLLY", "DICE", "WHEEL", "K", "T", "J" ],
+  [ "C100", "DOLLY", "C100", "A", "A", "J", "C25", "Q", "DICE", "K", "Q", "J", "A", "Q", "C25", "J", "T", "K", "DICE", "Q", "T", "DOLLY", "C50", "T", "A", "C50", "K", "Q", "C25", "J", "Q", "T", "C50", "K", "T", "WILD", "A", "C50", "J", "C25", "C100", "K", "DICE", "T", "J" ],
+  [ "T", "C50", "WHEEL", "A", "J", "Q", "C50", "C100", "Q", "C100", "C100", "DICE", "J", "Q", "K", "WILD", "DICE", "K", "DICE", "C25", "T", "C25", "T", "DOLLY", "K", "T", "Q", "Q", "A", "Q", "WHEEL", "J", "A", "WHEEL", "K", "C50", "C25", "J", "T", "C50", "J", "A", "J", "T", "WHEEL", "DOLLY", "K", "C25", "A" ] ],
+ "names": {
+  "DOLLY": "Dolly",
+  "DICE": "Dice",
+  "C100": "Green 100 chip",
+  "C50": "Blue 50 chip",
+  "C25": "Red 25 chip",
+  "A": "Ace of spades",
+  "K": "King of hearts",
+  "Q": "Queen of diamonds",
+  "J": "Jack of clubs",
+  "T": "Ten of hearts",
+  "WILD": "Legend crest (wild, reels 2 to 5)",
+  "WHEEL": "Wheel (reels 1, 3 and 5 spin the Big Wheel)"
+ },
+ "cost": 40,
+ "levels": [ 1, 2, 3, 5, 10, 25 ],
+ "denom": [ 0.01 ]
+}

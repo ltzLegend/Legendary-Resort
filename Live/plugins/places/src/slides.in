@@ -1,0 +1,53 @@
+// ---- the slides: a raft that goes down, with him or with a guest on it
+/// The clip of somebody who lies back with straight legs, as on a sun bed without arms.
+/// He on the raft: so far behind its middle, so far over its floor, the feet so many degrees up.
+const BACK_BY: f32 = 0.15; const UP_BY: f32 = 0.27; const LEAN: f32 = 8.0;
+const LIE: (&str, &str) = ("ambient@scenarios@beachchair_noarms@lying@sunbathe@male_a@average@base", "base");
+#[derive(Clone, Copy, PartialEq, Debug)] enum Way { Sit, Down, Water, Over }
+/// Rafts that go on floating a while after somebody has got off.
+static mut ADRIFT: Vec<(Piece, Instant)> = Vec::new();
+fn adrift(all: bool) { unsafe { let mut i = 0; while i < ADRIFT.len() { let old = ADRIFT[i].1.elapsed().as_millis(); if all || old > 5200 { let mut r = ADRIFT.remove(i); r.0.off(); } else { if old > 4300 { let e = ADRIFT[i].0.id; call(ALPHA, &[e.0, e.1, (255 - (old - 4300) * 255 / 900) as u64, 0]); } i += 1; } } } }
+struct Rider { who: Id, his: bool, which: usize, way: Way, since: Instant, s: f32, v: f32, raft: Piece, tied: bool, hum: Hum, eye: V, aim: V, key: u64, loading: Instant, bound: Instant, carry: bool, looked: bool, still: bool }
+/// For films from the side: this ride has no camera of its own (`do ride 0 blind`).
+static NO_EYE: AtomicBool = AtomicBool::new(false);
+/// A guest is still in the upper part of his slide: he waits on his raft until the way is free.
+static AHEAD: AtomicBool = AtomicBool::new(false);
+impl Rider {
+    fn new(who: Id, his: bool, which: usize) -> Rider { let l = [&SPIRAL, &TUNNEL][which].floor(0.0); Rider { who, his, which, way: Way::Sit, since: Instant::now(), s: 0.0, v: ride::PUSH, raft: Piece::new(RAFT), tied: false, hum: Hum::new("slides/ride_loop", [44.0, 171.0, 9.0], 46.0), eye: ride::plus(ride::plus(l.at, l.ahead, -3.4), l.up, 1.9), aim: l.at, key: 0, loading: Instant::now(), bound: Instant::now(), carry: false, looked: false, still: false } }
+    fn flume(&self) -> &'static ride::Flume { [&SPIRAL, &TUNNEL][self.which] }
+    fn t(&self) -> f32 { self.since.elapsed().as_secs_f32() }
+    fn go(&mut self, w: Way) { self.way = w; self.since = Instant::now(); }
+    /// The person on the raft: tied to it, so that he leans into every bend with it.
+    fn tie(&mut self, set: &Settings) { if self.tied || !self.raft.standing() { return } let (d, c) = (joaat(LIE.0) as u64, joaat(LIE.1) as u64); let here = clip::ready(d); let Id(a, b) = self.who;
+        if !self.still { self.still = true; self.bound = Instant::now(); call(CLEAR, &[a, b, 1, 0]); call(TOUCH, &[a, b, 0, 0, 0]); call(FREEZE, &[a, b, 1]); return } if self.bound.elapsed().as_millis() < 110 || !here && self.t() < 3.0 { return }
+        clip::play(self.who, d, c, clip::How { flags: clip::LOOP, upper: false, into: 0.12, out: 0.3, from: 0.1, pace: 1.0, ms: -1 }); self.hold(set); self.bound = Instant::now(); self.tied = true; }
+    fn hold(&self, set: &Settings) { let Id(a, b) = self.who; let r = set.rider; call(TIE, &[a, b, self.raft.id.0, self.raft.id.1, u32::MAX as u64, f(0.0) | f(BACK_BY - r[1]) << 32, f(UP_BY + r[0]), f((LEAN + r[2]).to_radians()) | f(0.0) << 32, f(std::f32::consts::PI), 0, 0, 0, 0, 2, 1]); }
+    /// Where he must be on the raft; if the game did not tie him he is carried there frame by frame.
+    fn seat(&self, l: &ride::Lie, set: &Settings) -> ride::Lie { let r = set.rider; let (s, c) = (LEAN + r[2]).to_radians().sin_cos(); let at = ride::plus(ride::plus(l.at, l.ahead, r[1] - BACK_BY), l.up, UP_BY + r[0]); ride::Lie { at, ahead: ride::plus(ride::plus([0.0; 3], l.ahead, c), l.up, s), up: ride::plus(ride::plus([0.0; 3], l.up, c), l.ahead, -s) } }
+    fn see(&mut self, l: &ride::Lie, set: &Settings) { if !self.tied { return } let s = self.seat(l, set); if !self.looked && self.bound.elapsed().as_millis() > 260 { self.looked = true; let p = place(self.who).map(local).unwrap_or([0.0; 3]); let q = [p[0] - s.at[0], p[1] - s.at[1], p[2] - s.at[2]]; let g = ride::dot(q, q).sqrt(); self.carry = g > 0.9; if self.his && set.say { log(&format!("tied to the raft: {} ({g:.2} m away)", !self.carry)); } if self.carry { let Id(a, b) = self.who; call(UNTIE, &[a, b, 1, 1]); call(FREEZE, &[a, b, 1]); } }
+        if self.carry { let w = world(s.at); let Id(a, b) = self.who; call(SET_POS, &[a, b, xy(w), f(w[2]), 0, 0, 0, f(-1.0)]); lay(self.who, &s, false); } }
+    fn free(&mut self) { let Id(a, b) = self.who; if yes(EXISTS, &[a, b]) { call(UNTIE, &[a, b, 1, 1]); clip::end(self.who, joaat(LIE.0) as u64, joaat(LIE.1) as u64, 0.3); call(TOUCH, &[a, b, 1, 1, 0]); call(FREEZE, &[a, b, 0]); } self.tied = false; }
+    /// One frame. True while it goes on.
+    /// still so far up that whoever starts now would land on him
+    fn before(&self, s: f32) -> bool { self.way == Way::Sit || self.way == Way::Down && self.s < s }
+    fn step(&mut self, dt: f32, set: &Settings, cam: &mut u64) -> bool {
+        let f_ = self.flume(); let snd = set.sound; let lie = match self.way {
+            Way::Sit => { let l = f_.floor(0.0); self.raft.keep(l.at, 0.0, 200); self.raft.lie(&l); self.tie(set); if self.tied && self.t() > 1.1 && !(self.his && AHEAD.load(Relaxed)) { self.go(Way::Down); noise("slides/splash", l.at, 24.0, 0.35 * snd, false); } if self.t() > 9.0 { log("the raft did not come"); self.go(Way::Over); } l }
+            Way::Down => { let mut left = dt; while left > 0.0 { let h = left.min(0.008); self.v = ride::faster(f_, self.s, self.v, h); self.s += self.v * h; left -= h; } if self.s >= f_.length { self.go(Way::Water); let p = GLIDE[self.which].0; noise("slides/splash", p, 60.0, 0.95 * snd, false); let l = f_.floor(f_.length); splashes([p[0], p[1], WATER], l.ahead, self.v, 1.0); } f_.floor(self.s) }
+            Way::Water => { let (mut l, left) = ride::afloat(self.which, self.v, self.t()); let mut n = ride::afloat(self.which, self.v, self.t() + 0.05).0; if !self.his { let w = [1.0, -1.0][self.which]; l.at = ride::aside(&l, w, self.t()); n.at = ride::aside(&n, w, self.t() + 0.05); } splashes(l.at, l.ahead, gap(l.at, n.at) / 0.05, 0.0); if left <= 0.0 && self.t() > 1.0 || self.t() > 9.0 { self.go(Way::Over); } l }
+            Way::Over => ride::afloat(self.which, self.v, 30.0).0 };
+        if self.way != Way::Sit { self.raft.lie(&lie); } self.see(&lie, set); let on = matches!(self.way, Way::Down); self.hum.at = lie.at; self.hum.step(if on { (0.25 + 0.09 * self.v) * snd } else { 0.0 }, dt);
+        if self.his && !NO_EYE.load(Relaxed) { let (eye, aim, fov, k) = match self.way {
+                Way::Down | Way::Sit if self.which == 1 => { let b = f_.at(self.s - 2.0); let a = f_.at(self.s + 2.6); (ride::plus(b.at, b.up, 0.34), ride::plus(a.at, a.up, -0.10), 74.0, 16.0) }
+                /* straight over the trough and a little to the outside of the bend: over its inner rim one saw nothing but the trough's outer face */ Way::Down | Way::Sit => { let b = f_.at(self.s - 2.7); let a = f_.at(self.s + 2.4); (ride::plus(ride::plus(b.at, [b.up[0], b.up[1], 0.0], -0.55), [0.0, 0.0, 1.0], 1.62), ride::plus(a.at, a.up, -0.05), 68.0, 15.0) }
+                _ if self.which == 1 => { let g = gap(lie.at, GLIDE[1].0); let e = f_.length + g - (2.0 + (g * 0.5).min(2.2)); let a = f_.at(e); let rise = ((e - f_.length - 0.5) / 2.6).clamp(0.0, 1.0); (ride::plus(ride::plus(a.at, a.up, 0.34), [0.0, 0.0, 1.0], rise * 1.5), ride::plus(ride::plus(lie.at, [lie.ahead[0], lie.ahead[1], 0.0], 1.6), [0.0, 0.0, 1.0], 0.3), 66.0, 14.0) }
+                _ => (ride::plus(ride::plus(lie.at, [lie.ahead[0], lie.ahead[1], 0.0], -4.2), [0.0, 0.0, 1.0], 2.0), ride::plus(lie.at, [lie.ahead[0], lie.ahead[1], 0.0], 2.6), 62.0, 5.0) };
+            if *cam == 0 { self.eye = eye; self.aim = aim; } let q = 1.0 - (-k * dt).exp(); self.eye = toward(self.eye, eye, q); self.aim = toward(self.aim, aim, q); camera(cam, View { eye: self.eye, aim: self.aim, fov }); }
+        if self.way == Way::Over { self.over(&lie, set, cam); return false } true
+    }
+    fn over(&mut self, l: &ride::Lie, _set: &Settings, cam: &mut u64) {
+        self.free(); if self.his { NO_EYE.store(false, Relaxed); let p = ride::plus(l.at, [l.ahead[0], l.ahead[1], 0.0], 1.2); splashes([p[0], p[1], WATER], l.ahead, 1.2, 0.42); noise("slides/splash", p, 40.0, 0.35 * _set.sound, false); let w = world(p); let Id(a, b) = self.who; call(SET_POS, &[a, b, xy(w), f(w[2] - 0.22), 0, 0, 1, f(0.0)]); call(HEADING, &[a, b, f(heading([l.ahead[0], l.ahead[1]]))]); cam_off(cam, 900); } else { erase(&mut self.who, DELETE_PED); }
+        if self.raft.standing() && !STOP.load(Acquire) { unsafe { ADRIFT.push((std::mem::replace(&mut self.raft, Piece::new(RAFT)), Instant::now())); } } else { self.raft.off(); } self.hum.end(); }
+    /// Whatever he was doing: back on his feet (another plugin run, a death, the end of the script).
+    fn stop(&mut self, cam: &mut u64) { if self.way == Way::Over { return } self.free(); if self.his { cam_off(cam, 0); } else { erase(&mut self.who, DELETE_PED); } self.raft.off(); self.hum.end(); self.way = Way::Over; }
+}

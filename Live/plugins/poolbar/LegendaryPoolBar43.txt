@@ -1,0 +1,44 @@
+# POOL A    /    LEGENDARY POOL BAR 43
+# UTF-8. Save beside the ASI. Keep field order. Invalid edits leave the last good settings live.
+# 0 stops admissions, fades music and retires only this plugin's cast. 1 opens.
+enabled 1
+# Gain at the decks [0..1], audible radius [8..60] metres. Camera distance controls falloff.
+music 0
+day_gain 0.42
+night_gain 0.55
+range_m 45
+# Game clock, whole hours, day before night. Fade between the two arrangements.
+day_start 7
+night_start 19
+crossfade_seconds 4
+# First choice 1 beach DJ desk, 2 yacht DJ table, 3 club DJ table. Try the other two if needed.
+desk 1
+# Turn the prop only if the control panel faces the wrong way. The DJ still faces the water.
+reverse_desk 1
+# DJ gap from operator side [0.35..0.48] m. Desk slides vertically by at most 5 cm.
+dj_gap_m 0.41
+desk_z_m 0
+# 0 alternates male/female by visit, 1 male, 2 female. Style 1 Latin, 2 hip hop, 3 JOH.
+dj_cast 0
+day_style 1
+night_style 2
+# 0..4. Defaults leave six upper seats occupied by day and five by night.
+day_dancers 0
+night_dancers 0
+# 0..2. Set both dancers and pool_standing lower to inspect every seat together.
+pool_standing 2
+# Move the pair of upper vacancies around the island, 0..7. Next visit rotates again.
+seat_rotation 0
+# Seat offsets in metres along each guest's gaze, then vertical. Max +/-8 cm, +/-5 cm.
+upper_forward_m 0.03
+upper_z_m 0
+water_forward_m 0.03
+water_z_m 0
+# Correction subtracted from the standing body origin passed to spawnPed, in metres.
+spawn_lift_m 1.0
+# Bartender offset toward water [−0.06..0.12] m, additive service gesture [0..1].
+bartender_reach_m 0.04
+serve 0
+# Per-visit logging. 0 summary, 1 includes individual posts, placement and pose failures.
+diagnostics 1
+

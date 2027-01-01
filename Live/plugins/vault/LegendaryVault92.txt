@@ -1,0 +1,10 @@
+# LegendaryVault92: The Reserve, the vault under the casino. Read again while the game runs.
+on yes
+# all lamps of this plugin, and how strong they are
+lamps 0.4
+power 1500
+# all noises (0 to 1)
+sound 1.0
+# how fast the guards come after the alarm (1 is a walk, 2 a run)
+pace 2.0
+say no

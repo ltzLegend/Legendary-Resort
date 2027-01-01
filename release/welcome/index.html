@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'self'">
+<title>Legendary Casino &amp; Resort · Welcome</title>
+<link rel="icon" href="art/legendary.ico">
+<link rel="stylesheet" href="welcome.css">
+<script src="welcome.js" defer></script>
+<script src="bridge.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7Z" fill="currentColor"/></symbol>
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q2 3 0 6M19 6q5 6 0 12"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+ <symbol id="detailsIcon" viewBox="0 0 24 24"><path d="M5 6h.5m4 0H20M5 12h.5m4 0H20M5 18h.5m4 0H20" stroke-width="2"/></symbol>
+</svg>
+<div class="window">
+ <main>
+  <div id="stage" aria-hidden="true"><img class="active" src="art/662.jpg" alt=""><img alt=""></div>
+  <header>
+   <div class="brand" aria-label="Legendary Casino &amp; Resort">
+    <svg viewBox="0 0 54 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M27 44 2 20l6-5 19 29L11 12l7-5 9 37-4-40 4-2 4 2-4 40 9-37 7 5-16 32 19-29 6 5z"/>
+      <path d="M18 34l9-12 9 12-9 10z" fill="#080b13"/><path d="M27 28l4 6-4 6-4-6z" fill="currentColor"/>
+    </svg>
+    <div>LEGENDARY<span>CASINO &amp; RESORT</span></div>
+   </div>
+   <div class="utility">
+    <span id="mode" class="kicker" hidden></span>
+    <button id="sound" aria-label="Play Cadence" aria-pressed="false" title="Cadence · 126 BPM"><svg><use href="#mute"/></svg><span>Music off</span></button>
+   </div>
+  </header>
+  <section id="status" aria-label="Setup">
+   <div class="kicker first"><i></i><span id="phase">Resort setup</span></div>
+   <h1 id="title" aria-live="polite">Welcome to Legendary</h1>
+   <p id="message"></p>
+   <div id="meter">
+    <div class="counts"><span id="files"></span><span id="percent"></span></div>
+    <div class="track" role="progressbar" aria-labelledby="title" id="progress"><div id="fill"></div></div>
+   </div>
+   <section id="actions" aria-label="Setup choices" hidden></section>
+   <div class="below"><button id="details"><svg><use href="#detailsIcon"/></svg>Setup details<svg class="arrow"><use href="#right"/></svg></button><span id="eta" hidden></span></div>
+  </section>
+  <button class="round" id="expand" title="View full photo" aria-label="View full photo"><svg><use href="#full"/></svg></button>
+ </main>
+ <footer aria-label="Resort tour">
+  <div class="caption"><div class="kicker">Resort tour <span id="number"></span></div><h2 id="location"></h2></div>
+  <div id="strip" aria-label="Choose a resort photo" role="group"></div>
+  <nav aria-label="Slideshow">
+   <button id="previous" aria-label="Previous photo" title="Previous photo"><svg><use href="#left"/></svg></button>
+   <button id="toggle" class="round" aria-label="Pause tour" title="Pause tour"><svg><use href="#stop"/></svg></button>
+   <button id="next" aria-label="Next photo" title="Next photo"><svg><use href="#right"/></svg></button>
+  </nav>
+ </footer>
+</div>
+<dialog id="info" aria-labelledby="heading">
+ <div class="row"><h2 id="heading">Setup details</h2><button class="round" id="dismiss" aria-label="Close details" autofocus><svg><use href="#close"/></svg></button></div>
+ <p id="explainer"></p>
+ <dl>
+  <div><dt>Current step</dt><dd id="stepText"></dd></div>
+  <div id="sizeRow"><dt>Space needed</dt><dd id="size"></dd></div>
+  <div id="freeRow"><dt>Space available</dt><dd id="free"></dd></div>
+ </dl>
+ <div class="kicker">Recent activity</div><ul id="history"></ul>
+ <button id="textMode">Continue in text mode</button>
+</dialog>
+<dialog id="gallery" aria-label="Resort photograph"><img id="photo" alt=""><button class="round" id="back" aria-label="Close full photo" autofocus><svg><use href="#close"/></svg></button></dialog>
+<audio id="music" loop preload="none" src="art/cadence.wav"></audio>
+</body>
+</html>

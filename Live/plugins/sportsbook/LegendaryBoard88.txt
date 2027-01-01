@@ -1,0 +1,13 @@
+# LegendaryBoard88: THE BOARD, the sportsbook at the pool deck (hotel wing). Read again while the game runs.
+enabled 1
+# crowd, whistle, horn and ticket printer, 0 to 1
+sound 1.0
+# strength of the lamps: all of them, at night, by day
+lamps 1.0
+power 30
+power_day 480
+# how many lie in the recliners, sit at the bar, stand about, are at windows and machines
+guests_day 5 2 3 2
+guests_night 9 4 7 3
+# 1: write a line to the log every five seconds
+say 0

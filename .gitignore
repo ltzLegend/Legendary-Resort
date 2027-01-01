@@ -1,0 +1,16 @@
+Live/out/
+Live/plugins/lights/source/frames.json
+__pycache__/
+*.pyc
+*.zip
+*.asi
+*.dll
+*.exe
+*.rpf
+*.pdb
+*.log
+**/Local/
+**/cache/
+**/Cache/
+.env
+.env.*

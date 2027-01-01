@@ -1,0 +1,17 @@
+# LegendaryClub86: BACKSTAGE, the club at the pool deck (hotel wing). Read again while the game runs.
+enabled 1
+# the DJ's music, 0 to 1, and the way his loudspeakers sound
+music 1.0
+# strength of the lamps: all of them, at night, by day (no window, so it is the same: the picture keeps the night in here)
+lamps 1.0
+power 34
+power_day 34
+# how many dance, sit in the booths, sit at the bar
+guests_day 11 6 2
+guests_night 19 12 4
+# the crystal rings: 0 still, 1 the whole way
+rings 1.0
+# 1: listen to the music that plays and dance to its beat
+listen 1
+# 1: write a line to the log every five seconds
+say 0

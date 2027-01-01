@@ -1,0 +1,14 @@
+# The three suites on the 6th floor and their corridor (the second lift in the lobby). Read again while the game runs.
+on 1
+# all lamps; by day; at night
+lamps 1.0
+day 1.0
+night 1.0
+# the floor's soft music and the after-party, 0 to 1
+music 0.5
+# one lamp: its name, strength by day, at night, metres. Names: 601-, 602-, 603- with bed-1 bed-2 middle sofa wall entry bath-1 bath-2, 603-candle, 6-hall-1 to 5; 601-* for all
+#lamp 601-middle 700 40 5.2
+# 1 writes what happens to ViceHook.log
+say 0
+lamp 6-hall-1 0.75 0.35 2.35
+lamp 6-hall-2 0.25 0.15 2.25

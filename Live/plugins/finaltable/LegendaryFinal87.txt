@@ -1,0 +1,18 @@
+# LegendaryFinal87: the stage of The Final Table on the casino floor. Read again while the game runs.
+on yes
+# applause, heartbeat, fanfare, murmur, 0 to 2
+sound 1.0
+# strength of the lamps
+lamps 1.0
+power 95
+# the audience while he plays, and while nobody does (the crew is always there)
+seated 14
+standing 8
+idle-seated 4
+idle-standing 3
+# how the people sit in the gallery chairs: higher, further forward; at the desk of the commentators
+cushion 0
+back 0
+desk 0
+# yes: write a line to the log every five seconds
+say no

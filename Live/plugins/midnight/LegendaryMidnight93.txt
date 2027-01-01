@@ -1,0 +1,13 @@
+# LegendaryMidnight93: New Year's Eve on the pool deck. Read again while the game runs.
+# auto: up from 24 December to 2 January by this PC's calendar; yes / no: always / never
+on auto
+# all lamps of this plugin, and how strong they are at night
+lamps 1.0
+power 240
+# how brightly the fireworks light the deck
+flash 9000
+# all noises (0 to 1)
+sound 1.0
+# guests at night (twelve at most)
+guests 12
+say no

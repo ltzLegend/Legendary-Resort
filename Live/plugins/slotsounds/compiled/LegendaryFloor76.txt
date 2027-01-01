@@ -1,0 +1,24 @@
+# Casino Vibe 76 / B
+# Save the entire file as UTF-8 including end. Poll interval 1 second.
+# 31 December 2026: no bed any more, one heard that it was a loop; the machines around him are heard one by one, more of them and from farther off, and under the music.
+# Levels 0..1. Zero floor_bed keeps effects only. Zero effects keeps bed only.
+master 0.72
+floor_bed 0.00
+effects 0.42
+spin 0.58
+stop 0.55
+small 0.64
+medium 0.69
+tease 0.62
+big 0.78
+printer 0.48
+chips 0.50
+# Range 5..24 metres. New sequences start every 0.30..6 seconds.
+range_m 22.0
+interval_min 0.45
+interval_max 1.20
+# Global minimum wait between big wins, 15..600 seconds.
+big_cooldown 75
+# Set to 0 to suppress the crowd event while leaving the cue audible.
+send_cheer 1
+end

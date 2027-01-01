@@ -1,0 +1,18 @@
+# Legendary Roulette 47 | edit beside the ASI, save as plain UTF-8
+# Whole-file reload. A malformed edit leaves the previous values in effect.
+enabled 1
+ambient 1
+sign 1
+# Times are game milliseconds. Interval measured between ambient launches.
+min_wait_ms 40000
+max_wait_ms 60000
+roll_ms 9000
+show_ms 8000
+# Trim in metres along world X Y Z for each rotor and its own ball.
+wheel_07 0 0 0
+wheel_08 0 0 0
+wheel_T01 0 0 0
+# Additional vertical adjustments, metres.
+ball_z 0
+dolly_z 0
+

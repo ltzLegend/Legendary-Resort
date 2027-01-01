@@ -1,0 +1,4 @@
+# LegendaryLift114: the inside of the private lift. Read again while he stands near a lift.
+# strength of the two lamps in the cabin; how loud its motor, bell and doors are, 0 to 1
+power 70
+sound 1.0

@@ -1,0 +1,19 @@
+{
+  "Change save.cmd": "404b5f9ff17284b6168c837ca79e2dd6953c5b4d6c60c16c66140c8ad8130b78",
+  "Play Legendary Resort.cmd": "e58596437ab9d1c8ee24a070bc515ad2b9ca30d2bb428535a81b89649fe79fbe",
+  "Play in text mode.cmd": "c2822ed2fb2c5da4a841e084131cc8253e41fd01871716f8dda194127f21c83f",
+  "base/App/cache_local.py": "a9640867172afd31c2b7b41a6083e3a1fc0b9ed3edc986abb7c3621d07f8474d",
+  "base/App/engine.py": "a9e01bcef2fedd7f10a943fe5a1cf4bcf1982f49ce91e9d7cbaca8d66dc9ded7",
+  "base/App/folder_picker.py": "8b16bc9c7cd800df0969b629e7c2988fae39d745003f3952ed2e501885070058",
+  "base/App/package/tools/Sound/player.py": "45605f2ef99d05c008371ec21d3c15151e70be24d5f4d0cb6cc9e60f1e8407fd",
+  "base/launch.py": "a2db1ebe2fca4cfd90cdfbbe8cf1701916a1f2c8d7dc46d18f9bc33d44f9da63",
+  "play-legendary.sh": "356295601aee4b42456f53993a8ce86e616f805372def251bfd2c907d593f57d",
+  "resort/linux/legendary_linux.py": "45f89141546771138594685da62009dbe204524e2a0e8d00501147047d08c99f",
+  "resort/play.py": "e1e28a6a79522792e07036a73b04ec822ac5a8311b4abed49a42ce370babab6a",
+  "resort/texstore.py": "1ee94c46fd5847d9cd1fb7e69e286874caf307272d77cd741e0c9bc126fb8045",
+  "welcome/bridge.js": "55187c6884c422ce1f0ab3e04321c2d9b92ef9bd52ea1ca184a77bc4cdae9f74",
+  "welcome/host.py": "f4a1fe701e0f420ff1f893c349f84b516ee1e42d5384da6edea6c7bcbcb2599c",
+  "welcome/index.html": "4ba4e497b51373889ae037c1c46fb6786db5caa00d6311d9068695b746769af8",
+  "welcome/welcome.css": "748c6671aeaed5e0023ee4621722956a683699680442f6afd646097cdae31c11",
+  "welcome/welcome.js": "bbf79ce3c905430ff5352256b04967863d8878d23f080c6075b07f3cb8560200"
+}

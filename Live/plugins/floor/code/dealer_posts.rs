@@ -1,0 +1,27 @@
+pub(super) const N:usize=23;
+static POSTS:[Post;N]=[
+Post{code:b"09",card:true,blackjack:true,spot:Spot{id:c"D09",role:Role::Dealer,p:[70.895900,5.652600,7.030000],at:[71.413340,8.587340,7.030000],yaw:2.9670597,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"05",card:true,blackjack:true,spot:Spot{id:c"D05",role:Role::Dealer,p:[71.592300,-0.316800,7.030000],at:[71.332620,2.651820,7.030000],yaw:2.7052603,hours:(0,24),action:0xC6315488,models:[LADY;2],dedicated:true}},
+Post{code:b"06",card:true,blackjack:true,spot:Spot{id:c"D06",role:Role::Dealer,p:[76.422100,-0.238000,7.030000],at:[76.629980,2.734760,7.030000],yaw:2.8623400,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"10",card:true,blackjack:true,spot:Spot{id:c"D10",role:Role::Dealer,p:[76.122100,5.292000,7.030000],at:[76.329980,8.264760,7.030000],yaw:2.8623400,hours:(0,24),action:0xC6315488,models:[LADY;2],dedicated:true}},
+Post{code:b"11",card:true,blackjack:true,spot:Spot{id:c"D11",role:Role::Dealer,p:[81.413400,5.301100,7.030000],at:[81.257480,8.277050,7.030000],yaw:2.7401669,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"12",card:true,blackjack:true,spot:Spot{id:c"D12",role:Role::Dealer,p:[86.383400,5.331100,7.030000],at:[86.227480,8.307050,7.030000],yaw:2.7401669,hours:(0,24),action:0xC6315488,models:[LADY;2],dedicated:true}},
+Post{code:b"T04",card:true,blackjack:true,spot:Spot{id:c"DT04",role:Role::Dealer,p:[75.700000,2.820000,12.030000],at:[75.700000,5.620000,12.030000],yaw:2.7925268,hours:(0,24),action:0xC6315488,models:[LADY;2],dedicated:true}},
+Post{code:b"T05",card:true,blackjack:true,spot:Spot{id:c"DT05",role:Role::Dealer,p:[80.000000,2.820000,12.030000],at:[80.000000,5.620000,12.030000],yaw:2.7925268,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"T02",card:true,blackjack:true,spot:Spot{id:c"DT02",role:Role::Dealer,p:[80.000000,0.480000,12.030000],at:[80.000000,-2.320000,12.030000],yaw:-0.3490659,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"01",card:true,blackjack:false,spot:Spot{id:c"D01",role:Role::Dealer,p:[71.052300,-2.993200,7.030000],at:[70.792620,-5.961820,7.030000],yaw:-0.2617994,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"02",card:true,blackjack:false,spot:Spot{id:c"D02",role:Role::Dealer,p:[76.280000,-2.420000,7.030000],at:[76.280000,-5.400000,7.030000],yaw:-0.3490659,hours:(0,24),action:0xC6315488,models:[LADY;2],dedicated:true}},
+Post{code:b"03",card:true,blackjack:false,spot:Spot{id:c"D03",role:Role::Dealer,p:[81.471000,-2.900500,7.030000],at:[81.575030,-5.878690,7.030000],yaw:-0.3839724,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"04",card:false,blackjack:false,spot:Spot{id:c"D04",role:Role::Dealer,p:[87.255000,-2.035000,7.030000],at:[87.255000,-5.470000,7.030000],yaw:-0.3490659,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+// the stickman, on the guests' side of the craps table, between the two places in its middle
+Post{code:b"04S",card:false,blackjack:false,spot:Spot{id:c"D04S",role:Role::Dealer,p:[86.520000,-4.665000,7.030000],at:[86.520000,-1.200000,7.030000],yaw:2.7925268,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"07",card:false,blackjack:false,spot:Spot{id:c"D07",role:Role::Dealer,p:[81.150390,-0.320390,7.030000],at:[81.500000,2.810000,7.030000],yaw:2.7925268,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"08",card:false,blackjack:false,spot:Spot{id:c"D08",role:Role::Dealer,p:[86.149920,-0.320330,7.030000],at:[86.500000,2.810000,7.030000],yaw:2.7925268,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"13",card:true,blackjack:false,spot:Spot{id:c"D13",role:Role::Dealer,p:[81.740000,21.555000,7.030000],at:[81.740000,24.610000,7.030000],yaw:2.7925268,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"14",card:true,blackjack:false,spot:Spot{id:c"D14",role:Role::Dealer,p:[86.540000,21.775000,7.030000],at:[86.540000,24.830000,7.030000],yaw:2.7925268,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"15",card:true,blackjack:false,spot:Spot{id:c"D15",role:Role::Dealer,p:[91.340000,21.775000,7.030000],at:[91.340000,24.830000,7.030000],yaw:2.7925268,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"16",card:true,blackjack:false,spot:Spot{id:c"D16",role:Role::Dealer,p:[96.140000,21.630000,7.030000],at:[96.140000,24.610000,7.030000],yaw:2.7925268,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"T03",card:true,blackjack:false,spot:Spot{id:c"DT03",role:Role::Dealer,p:[84.300000,0.480000,12.030000],at:[84.300000,-2.320000,12.030000],yaw:-0.3490659,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"T06",card:true,blackjack:false,spot:Spot{id:c"DT06",role:Role::Dealer,p:[84.300000,2.820000,12.030000],at:[84.300000,5.620000,12.030000],yaw:2.7925268,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+Post{code:b"F1",card:true,blackjack:false,spot:Spot{id:c"DF1",role:Role::Dealer,p:[100.400000,-2.805000,7.330000],at:[100.400000,0.250000,7.330000],yaw:2.7925268,hours:(0,24),action:0xC6315488,models:[FORMAL;2],dedicated:true}},
+];

@@ -1,0 +1,10 @@
+# Legendary Resort - Fountains 68: the water show on the lagoon and the basins of the gate signs.
+# Every change applies within two seconds, also while the game runs.
+hours 12 15 18 20 22 0 2      # the full show begins when the game's clock reaches these hours
+strength 1.0                  # height of the jets, 0 to 1
+light 400                     # strength of the coloured lights at night (0 = none)
+range 45                      # how far each light reaches, metres
+volume 0.55                   # 0 = silent
+gate 0.56                     # the small jets at the gate signs, 0 to 1
+reach 330                     # metres from the lagoon at which the water is turned on
+now 0                         # another number starts the show at once

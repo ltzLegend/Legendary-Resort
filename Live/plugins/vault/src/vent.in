@@ -1,0 +1,13 @@
+// Made by models/vent150/vent150.py track. The way through the duct and the things on it (site metres).
+pub const IN: f32 = 111.3000; pub const OUT: f32 = 90.5000; pub const SIDE: f32 = 14.7145; pub const LINE: f32 = 23.5800; pub const LOW: f32 = 4.5000; pub const HIGH: f32 = 5.8000; pub const WALL: f32 = 0.0300; pub const TILT: f32 = 0.218251; pub const RUN: f32 = 6.86555; pub const SLOPE: f32 = 7.0000; pub const BEND: f32 = 1.656637; pub const FIRST: f32 = 9.4000; pub const LONG: f32 = 29.11327; pub const FAN: f32 = 6.4000; pub const EYE_AT: f32 = 16.5066;
+pub const ROPE: f32 = 6.5000; pub const WEST: f32 = 79.5200; pub const EAST: f32 = 91.0500; pub const HANG: f32 = 0.1150; pub const FUSES: f32 = 11.2855;
+/// The three parts of the duct, laid out in the axes of the site.
+pub const DUCTS: [(u64, V); 3] = [(0x363A21ED4351A90E, [106.0000, 14.7000, 4.4500]), (0xEA3690A7C27CCF32, [100.9000, 19.0000, 4.4500]), (0x80773A5C82E024C8, [95.0000, 23.5000, 5.4500])];
+/// The metre with the fan and the one without it, the fan itself (its middle), and where it lies when he has taken it out.
+pub const FAN_METRE: (u64, V) = (0x397D0F2DE9AD5602, [104.9000, 14.7145, 4.5000]); pub const PLAIN_METRE: u64 = 0x70804E5DE7291FF4; pub const ROTOR: (u64, V) = (0xEC6987E914C38CC0, [104.6000, 14.7145, 4.8800]); pub const ROTOR_LAID: V = [105.9000, 14.0945, 4.6250];
+/// The frame of a grille and its leaf; the leaf hangs at its left side.  Outside and in the vault: where the frame is, where the pin of the leaf is.
+pub const FRAME: u64 = 0xCC7C17FACEACCC9A; pub const LEAF: u64 = 0x61D7C89BABA90506; pub const PIN_OUTSIDE: V = [111.3640, 15.1955, 4.8800]; pub const FRAME_INSIDE: V = [90.5000, 23.5800, 5.8000]; pub const PIN_INSIDE: V = [90.4360, 23.0990, 6.1800];
+/// The two eyes: the lens on the slope and how it leans, the box and the lens in the vault; asleep it is green.
+pub const LENS: [u64; 2] = [0x2B0C6D161C124D74, 0xE530F05E8FB9F00E]; pub const EYE_SLOPE: V = [100.5800, 20.8177, 6.1136]; pub const EYE_BOX: (u64, V) = (0xA747F2245139D55F, [79.5000, 23.9200, 6.3000]); pub const EYE_VAULT: V = [79.6105, 23.9200, 6.3140];
+/// The line under the ceiling (its middle) and the hook that runs on it.
+pub const CABLE: (u64, V) = (0x6D642DDD573B10A3, [85.2850, 23.5800, 6.5000]); pub const HOOK: u64 = 0xE713743E2061DD71;

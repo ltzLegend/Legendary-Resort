@@ -1,0 +1,20 @@
+# LegendaryVenues114: the yacht at Pier 08, the wedding chapel on the promenade, the car on the podium in the casino. Read again while the game runs.
+yacht yes
+chapel yes
+podium yes
+# the DJ on board and the organ in the chapel, 0 to 1; bells, ticks and the fanfare
+music 1.0
+sound 1.0
+# strength of the lamps: all of them; on the yacht by day and by night; in the chapel by day and by night; over the car
+lamps 1.0
+yacht_power 8500 280
+chapel_power 110 240
+podium_power 200
+# what a ticket for the car costs, in dollars; one in forty wins
+price 500
+# 1: listen to the music that plays and dance to its beat
+listen 1
+say no
+# the progressive on the Ultimate table: the running figures on its sign, and how brightly a red sensor glows with a chip on it
+meter yes
+sensor_power 0.25

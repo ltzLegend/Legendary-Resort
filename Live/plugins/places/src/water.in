@@ -1,0 +1,33 @@
+// ---- the splash: everything splash.rs says, as things in the world. Nothing fades (a thing that fades shows a grid close by): drops and strands go under, foam gets thinner, rings end
+include!("water_keys.in");
+/// Splashes asked for since the last picture: where, along which way, how fast, how strong; strength 0 is the wake of something that goes on.
+static mut SPLASHED: Vec<(V, [f32; 2], f32, f32)> = Vec::new();
+fn splashes(at: V, ahead: V, v: f32, k: f32) { let l = ahead[0].hypot(ahead[1]).max(1e-3); unsafe { let w = &mut *std::ptr::addr_of_mut!(SPLASHED); if w.len() < 8 { w.push((at, [ahead[0] / l, ahead[1] / l], v, k)); } } }
+struct Thing { what: splash::What, variant: usize, key: u64, id: Id, shown: bool }
+struct Hoop { size: usize, slot: u32, id: Id, shown: bool, ring: u32 }
+struct Basin { water: splash::Water, things: Vec<Thing>, rings: Vec<Hoop>, near: bool, night: bool, was: V, wet: bool, fall: f32 }
+fn thing(key: u64) -> Id { if !have(key) { return Id::default() } let w = world([41.0, 168.0, -6.0]); let mut e = Id::default(); if unsafe { spawnObject(key, Xyz(w[0], w[1], w[2], 0.0), &mut e) } == 0 || !e.valid() { return Id::default() } call(TOUCH, &[e.0, e.1, 0, 0, 0]); call(FREEZE, &[e.0, e.1, 1]); call(MISSION, &[e.0, e.1, 1, 1]); call(DISPLAY, &[e.0, e.1, 0]); e }
+fn show(id: Id, shown: &mut bool, on: bool) { if on != *shown { *shown = on; call(DISPLAY, &[id.0, id.1, on as u64]); } }
+impl Basin {
+    fn new(night: bool) -> Basin { let n = night as usize; let mut things = vec![]; for (what, many) in splash::MANY { for i in 0..many { let set: &[u64] = match what { splash::What::Drops => &DROPS[n], splash::What::Mist => &MIST[n], splash::What::Crown => &CROWNS[n], splash::What::Foam => &FOAM[n] }; let variant = i % set.len(); things.push(Thing { what, variant, key: set[variant], id: Id::default(), shown: false }); } }
+        let rings = (0..RINGS_N).flat_map(|size| (0..2).map(move |slot| Hoop { size, slot, id: Id::default(), shown: false, ring: u32::MAX })).collect(); Basin { water: splash::Water::new(), things, rings, near: false, night, was: [0.0; 3], wet: false, fall: 0.0 } }
+    fn off(&mut self) { for t in &mut self.things { erase(&mut t.id, DELETE); t.shown = false; } for r in &mut self.rings { erase(&mut r.id, DELETE); r.shown = false; } self.water = splash::Water::new(); self.near = false; unsafe { (*std::ptr::addr_of_mut!(SPLASHED)).clear(); } }
+    fn step(&mut self, me: Id, feet: V, foot: bool, dt: f32, night: f32, sound: f32, made: &mut bool, say: bool) {
+        let near = splash::by_water(feet, self.near); if !near { if self.near { self.off(); } return } self.near = true;
+        // dusk and dawn: the other set
+        if self.night != (night > 0.5) && self.water.still() { self.off(); let was = self.was; *self = Basin::new(night > 0.5); self.near = true; self.was = was; return }
+        // the pieces come one by one
+        if !*made { if let Some(t) = self.things.iter_mut().find(|t| !t.id.valid()) { t.id = thing(t.key); *made |= t.id.valid(); } else if let Some(r) = self.rings.iter_mut().find(|r| !r.id.valid()) { r.id = thing(RINGS[self.night as usize][r.size]); *made |= r.id.valid(); if r.id.valid() && say && r.size + 1 == RINGS_N && r.slot == 1 { log("the water lies ready"); } } }
+        // he himself: a jump into the lagoon
+        let v = gap(feet, self.was) / dt.max(0.004); let vz = (feet[2] - self.was[2]) / dt.max(0.004); let wet = foot && splash::over_water(feet) && feet[2] < WATER - 0.2 && yes(0x53BB98DC221A3EDA, &[me.0, me.1]); if v < 30.0 && !wet { self.fall = if vz < -2.0 { self.fall.max(-vz) } else { self.fall * 0.9 }; }
+        if wet && !self.wet && self.fall > 2.6 && v < 30.0 { let k = (self.fall / 9.0).clamp(0.25, 1.0); let a = [feet[0] - self.was[0], feet[1] - self.was[1], 0.0]; splashes([feet[0], feet[1], WATER], if a[0].hypot(a[1]) > 0.01 { a } else { [0.0, 1.0, 0.0] }, v.min(5.0), k); noise("slides/splash", [feet[0], feet[1], WATER], 40.0, 0.75 * k * sound, false); if say { log(&format!("he falls into the water, {:.1} m/s", self.fall)); } }
+        if wet { self.fall = 0.0; } self.wet = wet; self.was = feet;
+        for (at, ahead, v, k) in unsafe { std::mem::take(&mut *std::ptr::addr_of_mut!(SPLASHED)) } { if k > 0.0 { self.water.burst(at, ahead, v, k); } else { self.water.wake(at, ahead, v, dt); } }
+        self.water.step(dt);
+        // the first drop takes the first thing of its kind; foam lies still once it has its place
+        let mut used = vec![false; self.things.len()]; for b in &self.water.bits { let Some(k) = (0..self.things.len()).find(|&k| !used[k] && self.things[k].what == b.what && b.variant().map_or(true, |v| v == self.things[k].variant) && self.things[k].id.valid()) else { continue }; used[k] = true; let t = &mut self.things[k]; set_at(t.id, b.p); let (ahead, up) = b.lie(); lay(t.id, &ride::Lie { at: b.p, ahead, up }, false); show(t.id, &mut t.shown, true); }
+        for (k, t) in self.things.iter_mut().enumerate() { if !used[k] { show(t.id, &mut t.shown, false); } }
+        let mut lit = vec![false; self.rings.len()]; for r in &self.water.rings { let k = r.size(RING_FIRST, RING_STEP, RINGS_N) * 2 + (r.n % 2) as usize; if lit[k] || !self.rings[k].id.valid() { continue } lit[k] = true; let s = &mut self.rings[k]; if s.ring != r.n || !s.shown { s.ring = r.n; set_at(s.id, r.at); } show(s.id, &mut s.shown, true); }
+        for (k, s) in self.rings.iter_mut().enumerate() { if !lit[k] { show(s.id, &mut s.shown, false); } }
+    }
+}

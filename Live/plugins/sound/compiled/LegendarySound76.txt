@@ -1,0 +1,46 @@
+# Legendary Resort • Sound 76 / casino update
+# Save as UTF-8. Every complete, valid edit applies within about one second.
+# Set music to 0 for ambience only. Set master to 0 for total silence.
+master 0.72
+music 1
+fade_seconds 2.10
+# Casino shifts use the in-game hour. The casino always crossfades for 6 seconds.
+# Day 06–18, evening 18–23, late 23–06. Gains are linear, from 0 to 1.
+# game leaves the room to the game. rotate plays the pairs. single uses the casino row.
+casino_mode game
+# Shift          first     second  gain
+casino_day       casino    latin   0.94
+casino_evening   day       booth   0.98
+casino_late      sunset    pulse   1.00
+# Directory containing Pool-Bar-43's night.wav, relative to this ASI.
+booth music
+# Bank locations are read once on load. The launcher puts the folder of the base build's songs here.
+tracks songs
+beds sounds\resort
+
+# Room       06–18    18–06     music  bed     bed gain
+entrance     none     none      0.00   lobby   0.36
+lobby        none     none      0.00   lobby   0.42
+gallery      none     none      0.00   lobby   0.30
+casino       none     none      0.00   none    0.00
+high_limit   none     none      0.00   floor   0.21
+lounge       none     none      0.00   floor   0.24
+spa          spa      spa       0.34   none    0.00
+gym          none     none      0.00   none    0.00
+penthouse    velvet   velvet    0.41   none    0.00
+pool         none      none      0.00   pool    0.42
+beach        none      none      0.00   pool    0.39
+terrace      none      none      0.00   wind    0.31
+
+# Since 23 Dec 2026 the music of these rooms comes out of the game's own stations (LegendaryParty82.txt, row house):
+# their music is none here and casino_mode is game. To go back: casino_mode rotate, house 0, and the music columns as before:
+# entrance lobby 0.34, lobby lobby 0.37, gallery latin 0.31, casino casino 0.36, high_limit velvet 0.32, lounge latin velvet 0.38, gym pulse 0.51
+
+# The casino row supplies a base gain and backup music if both selections are missing.
+# Part B supplies crowd noise. For the old bed use floor 0.48 on the casino row.
+# Music names: lobby latin day sunset pulse spa casino velvet none
+# Bed names: floor lobby pool wind none
+# Penthouse stays silent until legendary.music asks for music.
+# DJ priority applies to both layers. Keep this final line intact when tuning.
+end
+

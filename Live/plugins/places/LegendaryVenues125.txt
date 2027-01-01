@@ -1,0 +1,20 @@
+# LegendaryVenues125: the slides on the north bank, golf on the lagoon, the garage "The Collection" beside the drive, the barber by the brick path, the front of the house (lamps, people, water, a word at the gate), and the people who train outdoors before the gym. Read again while the game runs.
+slides yes
+golf yes
+garage yes
+barber yes
+front yes
+train yes
+# doors, water, clubs, cars: 0 to 1
+sound 1.0
+# strength of the lamps: all of them; then each place by day and by night
+lamps 1.0
+slides_power 0 260
+golf_power 0 260
+garage_power 34000 1000
+barber_power   18700   450
+front_power 0 9000
+train_power 0 20000
+# the small warm lamps at the foot of the palms and on the low posts along the drive (1 as built)
+front_small 1
+say no

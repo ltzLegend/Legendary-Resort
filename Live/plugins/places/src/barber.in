@@ -1,0 +1,38 @@
+// ---- the barber "CUT": he sits down in the middle chair, looks at himself, and picks
+#[link(name = "ViceHook", kind = "raw-dylib")] extern "C" { fn outfitSave(p: Id) -> u32; fn outfitApply(p: Id, look: u32) -> i32; fn outfitRelease(look: u32); }
+const HAIR_KIND: u32 = 0x864B03AE; const BEARD_KIND: u32 = 0x44D2709F; const HAT_KIND: u32 = 0x9925C067;
+include!("styles.in");
+fn cut_file() -> std::path::PathBuf { mods().parent().and_then(|p| p.parent()).map(|p| p.join(if watched() { "LegendaryCut-test.txt" } else { "LegendaryCut.txt" })).unwrap_or_default() }
+/// On which side of him the camera stands: 1 toward -x, -1 toward +x (he looks toward +d).
+const SIDE_OF: f32 = -1.0;
+/// Hair or beard on him, or off (0).
+fn groom(me: Id, kind: u32, id: u32) -> bool { if id == 0 { worn::strip(me, &[kind]) } else { let ok = worn::wear(me, id); if !ok { log(&format!("{id:08X} does not go on")); } ok } }
+/// `pick`: the place in the two lists; `put`: what he has on now.
+struct Cut { me: Id, look: u32, came: V, since: Instant, sat: bool, pick: [usize; 2], put: [u32; 2], cam: u64, keys: Buttons, paying: Option<(u32, Instant)>, done: Option<Instant>, eye: V, aim: V, hum: Hum, buzz: Instant, /** what is on its way to him: hair, beard */ soon: [Option<(u32, Instant)>; 2] }
+impl Cut {
+    fn new(me: Id, came: V) -> Cut { let w = worn::worn(me); let now = |k: u32| w.iter().find(|p| p.1 == k).map_or(0, |p| p.0); let put = [now(HAIR_KIND), now(BEARD_KIND)]; let at = |l: &[(&str, u32)], v: u32| l.iter().position(|x| x.1 == v).unwrap_or(0); Cut { me, look: unsafe { outfitSave(me) }, came, since: Instant::now(), sat: false, pick: [at(&HAIRS, put[0]), at(&BEARDS, put[1])], put, cam: 0, keys: Buttons::new(), paying: None, done: None, eye: [0.0; 3], aim: [0.0; 3], hum: Hum::new("barber/clippers_loop", HIS_CHAIR.0, 9.0), buzz: ago(9000), soon: [None; 2] } }
+    fn t(&self) -> f32 { self.since.elapsed().as_secs_f32() }
+    fn end(&mut self, keep: bool) { cam_off(&mut self.cam, 500); self.hum.end(); let Id(a, b) = self.me; if !keep && self.look != 0 { unsafe { outfitApply(self.me, self.look); } } if self.look != 0 { unsafe { outfitRelease(self.look); } self.look = 0; } let w = world(self.came); call(CLEAR, &[a, b, 1, 0]); call(SET_POS, &[a, b, xy(w), f(w[2] + 1.0), 0, 0, 1, f(0.0)]); call(HEADING, &[a, b, f(heading([-HIS_CHAIR.1[0], -HIS_CHAIR.1[1]]))]); call(TOUCH, &[a, b, 1, 1, 0]); call(FREEZE, &[a, b, 0]); }
+    fn choose(&mut self, k: usize, i: usize, snd: f32) { self.pick[k] = i; let id = [HAIRS[i.min(HAIRS.len() - 1)].1, BEARDS[i.min(BEARDS.len() - 1)].1][k]; if k == 0 { noise("barber/scissors", HIS_CHAIR.0, 9.0, 0.7 * snd, false); } else { self.buzz = Instant::now(); } self.soon[k] = Some((id, Instant::now())); }
+    /// Puts on what has come meanwhile; nobody waits for it, or the lamps would go out.
+    fn dress(&mut self) { for k in 0..2 { if let Some((id, since)) = self.soon[k] { let kind = [HAIR_KIND, BEARD_KIND][k]; if id == 0 { worn::strip_soon(self.me, &[kind]); } else if !worn::wear_soon(self.me, id) { if since.elapsed().as_secs() > 5 { log(&format!("{id:08X} does not come")); self.soon[k] = None; } continue } self.put[k] = id; self.soon[k] = None; } } }
+    /// One frame; false when he gets up again.
+    fn step(&mut self, set: &Settings, dt: f32, order: &str) -> bool {
+        let Id(a, b) = self.me; deaf(); let (at, look) = HIS_CHAIR; let seat = [at[0] + look[0] * set.seat[1], at[1] + look[1] * set.seat[1], at[2] + set.seat[0]]; let snd = set.sound;
+        if !self.sat { self.sat = true; let w = world(seat); call(CLEAR, &[a, b, 1, 0]); call(TOUCH, &[a, b, 0, 0, 0]); call(AT_SEAT, &[a, b, joaat("sit_armchair") as u64, xy(w), f(w[2]), f(heading(look)), u32::MAX as u64, 0, 1, 0, f(-1.0), 0]); worn::strip_soon(self.me, &[HAT_KIND]); noise("barber/pump", at, 9.0, 0.6 * snd, false); }
+        let turn = |i: usize, by: isize, n: usize| (i as isize + by).rem_euclid(n as isize) as usize; let mut o = order.split_whitespace(); let (word, n) = (o.next().unwrap_or(""), o.next().and_then(|v| v.parse::<usize>().ok()).unwrap_or(0));
+        let key = self.keys.read(); if self.done.is_none() && self.paying.is_none() && self.t() > 0.6 { let (h, d) = (self.pick[0], self.pick[1]);
+            match key { Some(Key::Left) => self.choose(0, turn(h, -1, HAIRS.len()), snd), Some(Key::Right) => self.choose(0, turn(h, 1, HAIRS.len()), snd), Some(Key::Up) => self.choose(1, turn(d, -1, BEARDS.len()), snd), Some(Key::Down) => self.choose(1, turn(d, 1, BEARDS.len()), snd), Some(Key::Yes) => { self.paying = Some((take(CUT_PRICE), Instant::now())); } Some(Key::Back) => { self.end(false); return false } None => {} }
+            match word { "hair" => self.choose(0, n.min(HAIRS.len() - 1), snd), "beard" => self.choose(1, n.min(BEARDS.len() - 1), snd), "pay" => self.paying = Some((take(CUT_PRICE), Instant::now())), "back" => { self.end(false); return false } _ => {} } }
+        self.dress(); self.hum.step(if self.buzz.elapsed().as_millis() < 900 { 0.55 * snd } else { 0.0 }, dt * 3.0);
+        if let Some((id, s)) = self.paying { match answer(id) { Some(true) => { self.paying = None; self.done = Some(Instant::now()); noise("barber/spray", at, 9.0, 0.8 * snd, false); if std::fs::write(cut_file(), format!("# what the barber of the house did last\nhair {:08X}\nbeard {:08X}\n", self.put[0], self.put[1])).is_err() { log("the cut could not be written down"); } } Some(false) => { self.end(false); return false } None => if s.elapsed().as_secs() > 3 { self.paying = None; } } }
+        if let Some(s) = self.done { if s.elapsed().as_millis() > 2800 { self.end(true); return false } }
+        // the camera stands beside the mirror: from there the wall is behind him and not the bright window; a lamp of its own on his face
+        let side = [-look[1], look[0]]; let k = (self.t() / 1.6).clamp(0.0, 1.0); let r = 1.34 - 0.20 * k; let (sn, cs) = (SIDE_OF * (62.0 + 9.0 * (self.t() * 0.42).sin()).to_radians()).sin_cos(); let eye = [seat[0] + (look[0] * cs + side[0] * sn) * r, seat[1] + (look[1] * cs + side[1] * sn) * r, at[2] + 0.82]; let aim = [seat[0] + look[0] * 0.03, seat[1] + look[1] * 0.03, at[2] + 0.70];
+        let l = world([seat[0] + (look[0] * 0.80 + side[0] * SIDE_OF * 0.60) * 1.05, seat[1] + (look[1] * 0.80 + side[1] * SIDE_OF * 0.60) * 1.05, at[2] + 1.18]); call(LIGHT, &[xy(l), f(l[2]), 255, 234, 210, f(2.7), f(1100.0 * set.lamps)]);
+        let q = 1.0 - (-6.0 * dt).exp(); if self.cam == 0 { self.eye = eye; self.aim = aim; } self.eye = toward(self.eye, eye, q); self.aim = toward(self.aim, aim, q); camera(&mut self.cam, View { eye: self.eye, aim: self.aim, fov: 33.0 });
+        let mut v = vec![]; if self.done.is_some() { v.push(Row::new(0.0245).text("Looking sharp", GREEN)); } else { v.push(Row::new(0.0245).key(Button::A, &format!("Pay ${CUT_PRICE}")).key(Button::B, "Leave it")); v.push(Row::new(0.0245).key(Button::Cross, "Left and right: hair   Up and down: beard")); } v.push(Row::new(0.0245).text(&format!("Beard   {}", BEARDS[self.pick[1]].0), PALE)); v.push(Row::new(0.0245).text(&format!("Hair   {}", HAIRS[self.pick[0]].0), PALE)); hud::corner(&v, 1.0); true
+    }
+}
+/// What he paid for stays: put on again when he comes back in another run.
+fn wear_again(me: Id) { let Ok(t) = std::fs::read_to_string(cut_file()) else { return }; for l in t.lines() { let mut w = l.split_whitespace(); let (Some(k), Some(v)) = (w.next(), w.next().and_then(|v| u32::from_str_radix(v, 16).ok())) else { continue }; match k { "hair" => { groom(me, HAIR_KIND, v); } "beard" => { groom(me, BEARD_KIND, v); } _ => {} } } log("his cut is as the barber left it"); }

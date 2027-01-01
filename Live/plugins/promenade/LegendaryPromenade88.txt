@@ -1,0 +1,16 @@
+# LegendaryPromenade88: the promenade between THE BOARD and BACKSTAGE. Read again while the game runs.
+on yes
+# the lamps, and how strong they are at night
+lamps 1.0
+power 260
+# how many wait at the list and sit in the lounges at night (by day a third, half)
+queue 6
+lounge 7
+# size and width of the flames in the bowls
+flame 1.0
+wide 0.10
+# how the people sit: higher, further forward
+cushion 0
+back 0
+# yes: write a line to the log every five seconds
+say no

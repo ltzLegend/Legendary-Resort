@@ -1,0 +1,96 @@
+#[repr(C, align(16))] #[derive(Clone, Copy, Default, PartialEq, Debug)] pub struct Id(pub u64, pub u64);
+impl Id { pub fn valid(self) -> bool { self != Id::default() } }
+#[repr(C)] #[derive(Clone, Copy)] struct Xyz(f32, f32, f32, f32);
+#[repr(C)] #[derive(Clone, Copy, Default)] struct PadState { buttons: u16, left: u8, right: u8, sticks: [i16; 4] }
+type Typed = extern "C" fn(u32, u16, u8, i32, i32, i32, i32);
+#[link(name = "ViceHook", kind = "raw-dylib")] extern "C" {
+    fn eventEmit(name: *const c_char, json: *const c_char) -> i32; fn eventSubscribe(m: *mut c_void, name: *const c_char, f: extern "C" fn(*const c_char, *const c_char, *mut c_void), ctx: *mut c_void) -> i32; fn eventUnsubscribe(id: i32);
+    fn scriptRegister(m: *mut c_void, e: extern "C" fn()); fn scriptUnregister(m: *mut c_void); fn scriptWait(ms: u32); fn unloadHandlerRegister(m: *mut c_void, h: extern "C" fn()); fn getGameVersion() -> u32; fn logLine(s: *const c_char); fn gameInView() -> i32;
+    fn nativeExists(id: u64) -> i32; fn nativeInit(id: u64); fn nativePush64(v: u64); fn nativeCall() -> *const u64; fn audioPlayAt(path: *const u16, at: Xyz, range: f32, volume: f32, again: i32) -> i32; fn audioStop(id: i32) -> i32; fn audioVolume(id: i32, v: f32) -> i32;
+    fn spawnPed(model: u64, at: Xyz, yaw: f32, out: *mut Id) -> i32; fn spawnObject(model: u64, at: Xyz, out: *mut Id) -> i32; fn spawnVehicle(model: u64, at: Xyz, yaw: f32, out: *mut Id) -> i32;    
+    fn drawRect(x: f32, y: f32, w: f32, h: f32, c: u32); fn drawPoly(p: *const f32, n: i32, c: u32); fn drawTextFont(s: *const c_char, x: f32, y: f32, size: f32, c: u32, align: i32, font: i32); fn getTextWidthFont(s: *const c_char, size: f32, font: i32) -> f32; fn createTextureFromPixels(px: *const u32, w: i32, h: i32) -> i32; fn drawImage(t: i32, x: f32, y: f32, w: f32, h: f32, o: f32);
+    fn getPadState(out: *mut PadState) -> i32; fn blockGameInput(what: u32); fn keyboardHandlerRegister(h: Typed); fn keyboardHandlerUnregister(h: Typed); fn getVehicleParts(v: Id, out: *mut u32, cap: i32) -> i32; fn addVehiclePart(v: Id, part: u32) -> i32;
+}
+const PLAYER: u64 = 0x6471F11FF69D8A77; const POSITION: u64 = 0x6C660BB25792A0F9; const IN_CAR: u64 = 0xE2DA35F466854298; const DEAD: u64 = 0x18AFB44582A4E077; const HOUR: u64 = 0x3D4E6E6637D30DF7; const MINUTE: u64 = 0x47DC2440B1E9DDCE; const LIGHT: u64 = 0xF206D80B2D261FB3;
+const EXISTS: u64 = 0xD1F0E9882BD42914; const MODEL: u64 = 0x6DEF2C9A2589560C; const REQUEST: u64 = 0x9DB903CF05D701C5; const LOADED: u64 = 0x622A2E49ED7C4747; const VALID: u64 = 0xF848F103C6D37271; const RELEASE: u64 = 0xD742B065B5269106;
+const SET_POS: u64 = 0x53E25C7ADC65CCAE; const HEADING: u64 = 0xBA3B9AE430D463F9; const FREEZE: u64 = 0x294E68AB82610485; const TOUCH: u64 = 0xF6BAC47309907DF6; const FAR: u64 = 0x58378840A04BF80F; const MISSION: u64 = 0xF7D1A79123E63D77; const DISPLAY: u64 = 0x37B27ED0E86B4B03; const ALPHA: u64 = 0xE2618458F20896D4;
+const DELETE_PED: u64 = 0x066C9A3A33F10EBF; const DELETE: u64 = 0x42E65B68B32C7387; const BLOCK: u64 = 0x9268240B607556B2; const IN_PLACE: u64 = 0xEDD6EAB0ADB4ABC9; const AT_SEAT: u64 = 0xCB50C32EB2E09E03; const USING: u64 = 0xA837DD93CB2953EE; const CLEAR: u64 = 0xE9500D321E10C3ED; const HOLD_OFF: u64 = 0xF863094301664992;
+const CAR_DELETE: u64 = 0x73B58F071DF56F62; const LET_GO: u64 = 0xBE729DC69D64058B; const DIRT: u64 = 0x116EA2F58A73CB9F; const DOORS: u64 = 0xF8A2AA2669087595; const HIS_CAR: u64 = 0x12C6863A44A5C057; const STOLEN: u64 = 0x200DA36593CD037E; const SIZE: u64 = 0x2FAB58182347222A; const ENGINE: u64 = 0x3465D18749B305EB; const LAST_CAR: u64 = 0xF4F4E615D069188D; const ON_GROUND: u64 = 0xFE1F80AD8D9CCCDA;
+const ASPECT: u64 = 0xF9F0FE6C20641BA6; const TIE: u64 = 0x54F86920946442C7; const BONE: u64 = 0x3893EDB145357016; const BONE_PLACE: u64 = 0xCB97E35A7D305AF1; const TILT: u64 = 0x0121BBE16337CEB2;
+const CAM: u64 = 0xD81D29F467466460; const CAM_AIM: u64 = 0xE3C5BF3D6B74C6CB; const CAM_SHOW: u64 = 0x1B6BD1B0CCD7EE98; const CAM_END: u64 = 0x2802AEBAB1981F49; const CAM_IS: u64 = 0x89B028FBEAC52BA8; const CAM_PUT: u64 = 0x611B6219061182BE; const CAM_FOV: u64 = 0x77262BD6D89991A6;
+const NEEDED: [u64; 41] = [PLAYER, POSITION, IN_CAR, DEAD, HOUR, MINUTE, LIGHT, EXISTS, MODEL, REQUEST, LOADED, VALID, RELEASE, SET_POS, HEADING, FREEZE, TOUCH, FAR, MISSION, DISPLAY, ALPHA, DELETE_PED, DELETE, BLOCK, IN_PLACE, AT_SEAT, USING, CLEAR, CAR_DELETE, LET_GO, HIS_CAR, STOLEN, SIZE, TILT, BONE, BONE_PLACE, CAM, CAM_AIM, CAM_SHOW, CAM_END, CAM_PUT];
+const BUILD: u32 = 1794606036;
+static mut MODULE: *mut c_void = std::ptr::null_mut(); static STOP: AtomicBool = AtomicBool::new(false);
+pub fn log(s: &str) { if let Ok(c) = CString::new(format!("LegendaryVenues125 {s}")) { unsafe { logLine(c.as_ptr()) } } }
+fn raw(id: u64, a: &[u64]) -> Option<[u64; 2]> { unsafe { nativeInit(id); for &v in a { nativePush64(v); } let p = nativeCall(); if p.is_null() { None } else { Some(p.cast::<[u64; 2]>().read_unaligned()) } } }
+fn call(id: u64, a: &[u64]) { raw(id, a); }
+fn yes(id: u64, a: &[u64]) -> bool { raw(id, a).is_some_and(|r| r[0] & 0xFF != 0) }
+fn f(v: f32) -> u64 { v.to_bits() as u64 }
+fn xy(v: V) -> u64 { f(v[0]) | f(v[1]) << 32 }
+fn joaat(s: &str) -> u32 { let mut h = 0u32; for b in s.bytes() { h = h.wrapping_add(b.to_ascii_lowercase() as u32); h = h.wrapping_add(h << 10); h ^= h >> 6; } h = h.wrapping_add(h << 3); h ^= h >> 11; h.wrapping_add(h << 15) }
+fn point(r: [u64; 2]) -> Option<V> { let v = [f32::from_bits(r[0] as u32), f32::from_bits((r[0] >> 32) as u32), f32::from_bits(r[1] as u32)]; v.iter().all(|x| x.is_finite()).then_some(v) }
+fn place(e: Id) -> Option<V> { raw(POSITION, &[e.0, e.1, 0]).and_then(point) }
+fn ours(e: Id, key: u64) -> bool { e.valid() && yes(EXISTS, &[e.0, e.1]) && raw(MODEL, &[e.0, e.1]).is_some_and(|m| m[0] == key) }
+fn erase(e: &mut Id, how: u64) { if e.valid() { let mut c = *e; call(how, &[&mut c as *mut Id as u64]); } *e = Id::default(); }
+fn ago(ms: u64) -> Instant { Instant::now().checked_sub(Duration::from_millis(ms)).unwrap_or_else(Instant::now) }
+fn mods() -> std::path::PathBuf { std::env::current_exe().ok().and_then(|p| p.parent().map(|s| s.join("mods"))).unwrap_or_default() }
+/// A test run of mine: only then the settings may give orders (LegendaryWatch.txt begins with "on").
+fn watched() -> bool { std::fs::read_to_string(mods().join("LegendaryWatch.txt")).is_ok_and(|s| s.trim_start().starts_with("on")) }
+fn have(key: u64) -> bool { if yes(LOADED, &[key]) { return true } call(REQUEST, &[key, 0]); false }
+fn set_at(e: Id, at: V) { let w = world(at); call(SET_POS, &[e.0, e.1, xy(w), f(w[2]), 0, 0, 0, f(-1.0)]); }
+/// Turned freely: what is ahead of it and what is up, in site metres. `back`: the model's own +Y looks backwards (the pieces of the resort), else forwards (people).
+fn lay(e: Id, l: &ride::Lie, back: bool) { let k = if back { -1.0 } else { 1.0 }; let w = |v: V| [C * v[0] - S * v[1], -S * v[0] - C * v[1], v[2]]; let y = w([l.ahead[0] * k, l.ahead[1] * k, l.ahead[2] * k]); let z = w(l.up); let x = [y[1] * z[2] - y[2] * z[1], y[2] * z[0] - y[0] * z[2], y[0] * z[1] - y[1] * z[0]];
+    let pitch = y[2].clamp(-1.0, 1.0).asin(); let roll = (-x[2]).atan2(z[2]); let yaw = (-y[0]).atan2(y[1]); call(TILT, &[e.0, e.1, f(pitch) | f(roll) << 32, f(yaw), 2, 1]); }
+// ---- noises
+fn wide(p: &std::path::Path) -> Vec<u16> { use std::os::windows::ffi::OsStrExt; p.as_os_str().encode_wide().chain([0]).collect() }
+fn noise(name: &str, at: V, range: f32, volume: f32, again: bool) -> i32 { if volume <= 0.0 { return 0 } let mut p = mods().join("Standing41D").join("sounds"); for q in format!("{name}.wav").split('/') { p = p.join(q); } let w = world(at); unsafe { audioPlayAt(wide(&p).as_ptr(), Xyz(w[0], w[1], w[2], 0.0), range, volume.min(1.0), again as i32) } }
+/// A noise that goes on, louder or softer.
+struct Hum { name: &'static str, at: V, range: f32, id: i32, gain: f32, sent: f32 }
+impl Hum { fn new(name: &'static str, at: V, range: f32) -> Hum { Hum { name, at, range, id: 0, gain: 0.0, sent: -1.0 } }
+    fn step(&mut self, want: f32, dt: f32) { self.gain += (want - self.gain).clamp(-dt * 0.8, dt * 0.8); if self.gain > 0.005 && self.id <= 0 { self.id = noise(self.name, self.at, self.range, self.gain.max(0.01), true); self.sent = self.gain; } else if self.id > 0 { if self.gain <= 0.004 && want <= 0.0 { self.end(); } else if (self.gain - self.sent).abs() > 0.012 { self.sent = self.gain; unsafe { audioVolume(self.id, self.gain); } } } }
+    fn end(&mut self) { if self.id > 0 { unsafe { audioStop(self.id); } } self.id = 0; self.gain = 0.0; self.sent = -1.0; } }
+// ---- buttons, while he plays
+static KEYS: AtomicU32 = AtomicU32::new(0);
+extern "C" fn typed(code: u32, _: u16, _: u8, _: i32, _: i32, _: i32, up: i32) { crate::hands::press(&KEYS, code, up); }
+#[derive(Clone, Copy, PartialEq, Debug)] enum Key { Yes, Back, Left, Right, Up, Down }
+struct Buttons { was: u32, since: Instant, again: Instant, stick: f32 }
+impl Buttons { fn new() -> Buttons { KEYS.store(0, Release); Buttons { was: 0xFFFF, since: Instant::now(), again: Instant::now(), stick: 0.0 } }
+    fn read(&mut self) -> Option<Key> { let mut s = PadState::default(); unsafe { getPadState(&mut s); } let a = |v: i16| { let v = v as f32 / 32767.0; if v.abs() < 0.18 { 0.0 } else { (v - 0.18 * v.signum()) / 0.82 } }; let keys = KEYS.load(Acquire); self.stick = a(s.sticks[0]); if keys & 0x10000 != 0 { self.stick = -0.7; } if keys & 0x20000 != 0 { self.stick = 0.7; }
+        let now = (s.buttons as u32 | keys) & 0x300F; let new = now & !self.was; if now != self.was { self.since = Instant::now(); self.again = Instant::now(); } self.was = now; let k = if new != 0 { new } else if now & 0xF != 0 && self.since.elapsed().as_millis() > 430 && self.again.elapsed().as_millis() > 160 { self.again = Instant::now(); now & 0xF } else { 0 };
+        [(0x1000, Key::Yes), (0x2000, Key::Back), (4, Key::Left), (8, Key::Right), (1, Key::Up), (2, Key::Down)].iter().find(|q| k & q.0 != 0).map(|q| q.1) } }
+const DEAF: [u64; 17] = [0x4D8FB4C1, 0xFDA83190, 0x8FD015D8, 0xD27782E3, 0x7065027D, 0xB4E465B5, 0xDB096B85, 0xDE794E3E, 0x750C8010, 0xE30CD707, 0x06052D11, 0xD9D0E1C0, 0xB2F377E8, 0x07CE1E61, 0xF84FA74F, 0x8FFC75D6, 0xCEFD9220];
+fn deaf() { unsafe { blockGameInput(1 | 2 | 8); if nativeExists(HOLD_OFF) != 0 { for c in DEAF { call(HOLD_OFF, &[0, c, 1]); } } } }
+// ---- the camera
+#[derive(Clone, Copy, PartialEq, Debug)] struct View { eye: V, aim: V, fov: f32 }
+fn camera(cam: &mut u64, v: View) { let (e, a) = (world(v.eye), world(v.aim)); if *cam == 0 { let c = raw(CAM, &[joaat("DEFAULT_SCRIPTED_CAMERA") as u64, xy(e), f(e[2]), 0, 0, f(v.fov), 1, 2]).map_or(0, |r| r[0] as u32 as u64); if c == 0 || c == u32::MAX as u64 || !yes(CAM_IS, &[c]) { log("no camera to be had"); return } *cam = c; call(CAM_AIM, &[c, xy(a), f(a[2])]); call(CAM_SHOW, &[1, 0, 0, 1, 0, 0]); return } call(CAM_PUT, &[*cam, xy(e), f(e[2])]); call(CAM_AIM, &[*cam, xy(a), f(a[2])]); call(CAM_FOV, &[*cam, f(v.fov)]); }
+fn cam_off(cam: &mut u64, ms: u64) { if *cam != 0 && yes(CAM_IS, &[*cam]) { call(CAM_SHOW, &[0, (ms > 0) as u64, ms, 1, 0, 0]); call(CAM_END, &[*cam, 0]); } *cam = 0; }
+fn toward(a: V, b: V, k: f32) -> V { ride::mixed(a, b, k.clamp(0.0, 1.0)) }
+// ---- words with the plugin that keeps the casino's money (LegendaryFloor41)
+static MAIL: Mutex<Vec<(u32, bool, u64)>> = Mutex::new(Vec::new()); static EARS: Mutex<Vec<i32>> = Mutex::new(Vec::new());
+fn number_of(s: &str, k: &str) -> Option<u64> { let i = s.find(&format!("\"{k}\":"))? + k.len() + 3; let t: String = s[i..].chars().skip_while(|c| *c == ' ').take_while(|c| c.is_ascii_digit()).collect(); t.parse().ok() }
+extern "C" fn heard(_: *const c_char, json: *const c_char, _: *mut c_void) { if json.is_null() { return } let Ok(j) = (unsafe { CStr::from_ptr(json) }.to_str()) else { return }; if let (Some(i), Some(ok), Some(s)) = (number_of(j, "id"), number_of(j, "ok"), number_of(j, "spare")) { if let Ok(mut m) = MAIL.lock() { if m.len() < 64 { m.push((i as u32, ok == 1, s)); } } } }
+fn tell(json: &str) { if let Ok(c) = CString::new(json) { unsafe { eventEmit(c"legendary.bet".as_ptr(), c.as_ptr()); } } }
+static SERIAL: AtomicU32 = AtomicU32::new(12_500_000);
+fn take(dollars: u64) -> u32 { let id = SERIAL.fetch_add(1, AcqRel); tell(&format!("{{\"id\":{id},\"take\":{}}}", dollars * 100)); id }
+fn give(dollars: u64) { if dollars > 0 { let id = SERIAL.fetch_add(1, AcqRel); tell(&format!("{{\"id\":{id},\"give\":{}}}", dollars * 100)); } }
+fn answer(id: u32) -> Option<bool> { MAIL.lock().ok().and_then(|mut m| m.iter().position(|x| x.0 == id).map(|i| m.remove(i).1)) }
+/// Small rows at the lower right, the last one lowest.
+fn rows(l: &[(&str, u32)]) { let v: Vec<Row> = l.iter().rev().map(|(t, c)| Row::new(0.0245).text(t, *c)).collect(); hud::corner(&v, 1.0); }
+// ---- a thing of ours
+struct Piece { key: u64, id: Id, since: Instant, bad: u8, shown: bool }
+impl Piece {
+    fn new(key: u64) -> Piece { Piece { key, id: Id::default(), since: ago(1000), bad: 0, shown: true } }
+    fn standing(&self) -> bool { self.id.valid() }
+    /// One step of its life; true when the game made something. `turn`: degrees of the site.
+    fn keep(&mut self, at: V, turn: f32, far: u32) -> bool {
+        if self.key == 0 || self.bad > 4 || self.since.elapsed().as_millis() < 90 { return false }
+        if self.standing() { if self.since.elapsed().as_millis() > 2500 { self.since = Instant::now(); if !ours(self.id, self.key) { self.id = Id::default(); } } return false } self.since = Instant::now();
+        if !have(self.key) { if !yes(VALID, &[self.key]) { self.bad += 1; log(&format!("the game does not know the model {:016X}", self.key)); } return false }
+        let w = world(at); let mut e = Id::default(); if unsafe { spawnObject(self.key, Xyz(w[0], w[1], w[2], 0.), &mut e) } == 0 || !e.valid() { self.bad += 1; return true }
+        call(TOUCH, &[e.0, e.1, 0, 0, 0]); call(FREEZE, &[e.0, e.1, 1]); call(FAR, &[e.0, e.1, far as u64]); call(MISSION, &[e.0, e.1, 1, 1]); self.id = e; self.put(at, turn); call(DISPLAY, &[e.0, e.1, self.shown as u64]); true
+    }
+    fn put(&self, at: V, turn: f32) { if !self.standing() { return } set_at(self.id, at); let t = turn.to_radians(); call(HEADING, &[self.id.0, self.id.1, f(heading([t.sin(), -t.cos()]))]); }
+    fn lie(&self, l: &ride::Lie) { if self.standing() { set_at(self.id, l.at); lay(self.id, l, true); } }
+    fn show(&mut self, on: bool) { if self.shown != on { self.shown = on; if self.standing() { call(DISPLAY, &[self.id.0, self.id.1, on as u64]); } } }
+    fn off(&mut self) { erase(&mut self.id, DELETE); self.bad = 0; }
+}

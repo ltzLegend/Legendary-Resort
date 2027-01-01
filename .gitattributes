@@ -1,0 +1,4 @@
+* -text
+*.bin binary
+*.rs diff=rust
+*.py diff=python

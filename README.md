@@ -6,7 +6,7 @@ Welcome to Legendary, a single-player resort mod. Take a seat at the blackjack t
 
 [Release notes and known issues](https://github.com/ltzLegend/Legendary-Resort/releases/tag/v1.0) · [SHA-256 checksum](https://github.com/ltzLegend/Legendary-Resort/releases/download/v1.0/Legendary-Resort-1.0-beta-hk147-DeckFix2.zip.sha256)
 
-Use the download above. GitHub’s **Code → Download ZIP** and automatic source archives contain the public project page only. The full project source hasn’t been published. We kept the tested **hk147 DeckFix2** package intact, so the playable ZIP and a few screens still say “beta”.
+Use the release download above to play. GitHub’s automatic source archives do not contain the playable resort. We kept the tested **hk147 DeckFix2** package intact, so the playable ZIP and a few screens still say “beta”.
 
 ### Get started
 
@@ -30,6 +30,12 @@ For later visits, keep the extracted folder and its `resort\Local` folder togeth
 ## Before you play
 
 The README inside the release ZIP covers activities, controls, updates and troubleshooting. Lagoon golf needs polish. Fresh-PC installation, keyboard-only play and Linux gameplay still need independent testing. **Linux is experimental and uses your normal saves directly.** Back them up before following the separate Linux instructions in the ZIP.
+
+## Source and build checks
+
+The [native plugin code](Live/plugins), [launcher and installer](release), [build instructions](BUILDING.md) and [file comparison](BUILD-CHECK.md) are here on the main branch. All 17 launcher files match the V1.0 ZIP. All 41 active native plugins compile. 35 match V1.0 byte for byte. Two use a replacement guest counter and four other builds differ. See the comparison for details and the outstanding penthouse billiards test.
+
+The original V1.0 tag predates this source snapshot. This checkout does not include game files, playable media packs, prebuilt dependencies or private development history. Third-party components retain their [original terms](NOTICES.md). The project owner’s license selection for the original source is pending.
 
 ## Support Legendary
 

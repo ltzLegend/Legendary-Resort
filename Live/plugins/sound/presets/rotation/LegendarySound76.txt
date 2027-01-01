@@ -1,0 +1,34 @@
+# Legendary Resort • Sound 76 / casino update
+# Save as UTF-8. Every complete, valid edit applies within about one second.
+# Set music to 0 for ambience only. Set master to 0 for total silence.
+master 0.72
+music 1
+fade_seconds 2.10
+# Casino shifts use the in-game hour. The casino always crossfades for 6 seconds.
+# Day 06–18, evening 18–23, late 23–06. Gains are linear, from 0 to 1.
+# game leaves the room to the game. rotate plays the pairs. single uses the casino row.
+casino_mode rotate
+# Shift          first     second  gain
+casino_day       casino    latin   0.94
+casino_evening   day       booth   0.98
+casino_late      sunset    pulse   1.00
+# Directory containing Pool-Bar-43's night.wav, relative to this ASI.
+booth music
+# Bank locations are read once on load. The launcher puts the folder of the base build's songs here.
+tracks songs
+beds sounds\resort
+
+# Room       06–18    18–06     music  bed     bed gain
+entrance     lobby    lobby     0.34   lobby   0.36
+lobby        lobby    lobby     0.37   lobby   0.42
+gallery      latin    latin     0.31   lobby   0.30
+casino       casino   casino    0.36   none    0.00
+high_limit   velvet   velvet    0.32   floor   0.21
+lounge       latin    velvet    0.38   floor   0.24
+spa          spa      spa       0.34   none    0.00
+gym          pulse    pulse     0.51   none    0.00
+penthouse    velvet   velvet    0.41   none    0.00
+pool         day      sunset    0.42   pool    0.42
+beach        day      sunset    0.44   pool    0.39
+terrace      day      sunset    0.24   wind    0.31
+end

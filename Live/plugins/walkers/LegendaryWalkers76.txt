@@ -1,0 +1,26 @@
+# Casino floor / extra walkers. UTF-8. Edit values in order, save the complete file.
+# Changes apply about once per second. Zero turns a group off.
+enabled 1
+staff 1
+guests 1
+cheers 1
+# Stock walking pace. Staff 0.85..1.35, couples 0.80..1.15.
+staff_pace 1.11
+guest_pace 0.96
+# Bring in within 15..50 m. Stay this far from camera and player on reveal, 5..12 m.
+near_m 40
+clear_m 7
+# Spawn correction 0.85..1.15 m. Final root is always reset and checked in hiding.
+spawn_lift_m 1.00
+# The house's own trays (1 full, 2 half full) and two of the game's (3, 4); consecutive choices on the two servers.
+# Local left hand offsets in m, then rotation in degrees. Applies on next spawn.
+tray_choice 1
+tray_x 0.10
+tray_y 0.02
+tray_z 0.08
+tray_pitch 0
+tray_roll 90
+tray_yaw 0
+# Set 1 for peak frame cost, cheer, attachment and spawn diagnostics.
+diagnostics 0
+

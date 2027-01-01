@@ -1,0 +1,30 @@
+{
+ "name": "Legendary Link",
+ "note": "Amounts in dollars. A tier costs seed/interval + rate of every bet.",
+ "tiers": [
+  {
+   "name": "Opener",
+   "seed": 25,
+   "rate": 0.0025,
+   "interval": 10000
+  },
+  {
+   "name": "Encore",
+   "seed": 250,
+   "rate": 0.002,
+   "interval": 125000
+  },
+  {
+   "name": "Headliner",
+   "seed": 2500,
+   "rate": 0.0015,
+   "interval": 1666667
+  },
+  {
+   "name": "Legend",
+   "seed": 25000,
+   "rate": 0.0015,
+   "interval": 16666667
+  }
+ ]
+}

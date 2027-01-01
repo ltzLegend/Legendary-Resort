@@ -1,0 +1,18 @@
+# LegendarySky107: the Sky Bar on the roof of the west wing, the helipad on the roof of the casino. Read again while the game runs.
+on yes
+# the DJ's music up there, 0 to 1
+music 1.0
+# strength of the lamps: all of them, at night, by day
+lamps 1.0
+power 280
+power_day 0
+# how many are there: on the floor, at the fire, at the bar, on the beds, at the pool's edge, at the glass, standing with a drink
+guests_day 5 4 3 5 4 1 4
+guests_night 12 6 4 6 4 2 6
+# the flames in the fire bowl (0: none)
+flame 0.42
+# a helicopter stands on the pad
+copter yes
+# 1: listen to the music that plays and dance to its beat
+listen 1
+say no

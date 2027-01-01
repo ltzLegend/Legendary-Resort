@@ -1,0 +1,14 @@
+# People who sit: at the round bar and on the round sofas of the grand lobby, on the loveseat and at the supper tables by the lifts, at the bar and on
+# the sofas of the lounge upstairs, in the club chairs of the sports lounge, on the stools of the five round bars by the pools. Read again while the game runs.
+on 1
+# how many: 1 = as planned (4 to 9 in a room), 0 = nobody, 2 = twice as many
+people 1
+# where the seated body goes, per kind of seat: metres above the cushion, metres forward (toward where he looks)
+stool 0 0
+low 0 0
+club 0 0
+sofa 0 0
+table 0 0
+staff 0 0
+# 1 writes every seat to ViceHook.log
+say 0

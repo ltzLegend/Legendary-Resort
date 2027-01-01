@@ -1,0 +1,20 @@
+# The pool stage. Every change is taken up within two seconds, also while the game runs.
+enabled 1
+# The DJ's music out of the game's own stations: 0 silent, 1 full. He can ask for another style in front of the stage.
+music 1.0
+# The same station, softly, in the lobby, the gallery, the casino and the lounge; the gym and the high limit rooms have their own (0 to 2).
+house 1.00
+# How strong the lamps are after dark (0 to 4), and what 1 stands for.
+lamps 0.4
+power 9000
+# 0 to 15: this picture stays on the light wall (-1: the show).
+hold -1
+# How many dance: by day, at night (0 to 26).
+guests_day 16
+guests_night 22
+# 1: lamps and pictures follow the beat of what this PC is playing (the sound output is only listened to, nothing is kept). 0: a steady beat.
+listen 1
+# The kind of loudspeaker (one of the game's own settings).
+speaker AB09F043
+# 1: writes a line about itself into ViceHook.log every five seconds.
+say 0

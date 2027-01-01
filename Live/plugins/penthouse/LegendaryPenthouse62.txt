@@ -1,0 +1,8 @@
+# Legendary Resort - penthouse: the rain of the shower and its coloured light. Every change applies within two seconds.
+rain_scale 1.10      # size of the drops' streams
+rain_spread 0.30     # 0 = straight down, 1 = wide cones
+rain_count 1.0       # how dense, 0 to 1
+rain_pressure 0.7    # 0.05 to 1
+glow 400              # strength of the coloured light at night
+glow_day 2           # times as much by day
+glow_range 3.8       # metres

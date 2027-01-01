@@ -1,0 +1,8 @@
+# LegendaryArcade99: the arcade of Legendary Lanes: pool, air hockey, basketball, prize crane, pinball, upright machines, dance floor, racers
+on yes
+lamps 1
+sound 1
+# how many guests at most
+guests 24
+# writes what it does into ViceHook.log
+say no

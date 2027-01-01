@@ -1,0 +1,84 @@
+# the shelves: piece RAIL NUMBER[/PACK][+SHIRT BENEATH[+TROUSERS[+SHOES]]] PRICE NAME, or tied RAIL MODEL PRICE NAME (a thing of the house on his head)
+piece hoods F327EF58 180 The Champ's hoodie, white
+piece hoods DE0CC522 180 The Champ's hoodie, black
+piece hoods 2656B343 120 House hoodie, emerald
+piece hoods 078D75B1 120 House hoodie, lagoon
+piece hoods 111B203F 120 House hoodie, midnight
+piece hoods EF2F4655 120 House hoodie, stone
+piece hoods AB96D66C 120 House hoodie, charcoal
+piece hoods FB43DC3E 120 House hoodie, magenta
+piece hoods 953BA154 140 Zip hoodie, black
+piece hoods D94CB09F 160 Cloud hoodie, indigo
+piece hoods 9E44BBC8 160 Timber hoodie, camouflage
+piece jackets F5217109+51630872 1850 Leather jacket, black
+piece jackets EA6CA759+51630872 1790 Leather jacket, espresso
+piece jackets E82180AB+51630872 1950 Leather bomber, black
+piece jackets 47D65195+51630872 2600 Shearling jacket, brown
+piece jackets 446DA60C+51630872 1250 Suede jacket, camel
+piece jackets F207AA60+51630872 1180 Suede bomber, sand
+piece jackets 0008A1AE+51630872 1180 Suede bomber, olive
+piece jackets CC330494+51630872 620 Satin bomber, black
+piece jackets CC915034+51630872 520 Varsity jacket, red
+piece jackets B06E17EE+51630872 540 Varsity jacket, navy
+piece jackets 0C6BC76F+51630872 560 Varsity jacket, black and cream
+piece jackets 17EEE6FA+51630872 540 Varsity jacket, burgundy
+piece jackets 0A7A4C11+51630872 520 Varsity jacket, taupe
+piece jackets 8F35E402+51630872 420 Canvas jacket, cream
+piece jackets C4F80C35+51630872 380 Work jacket, navy
+piece jackets AA32BD7B+51630872 340 Denim jacket, washed
+piece jackets FC5FB95E+51630872 340 Denim jacket, sky blue
+piece suits B9DC5EFA+51630872+5C73EC7F+B869F8F8 2400 Dinner suit, ivory pinstripe
+piece suits C53695E4+51630872+64841023+46CEFAEC 2100 Evening suit, black
+piece suits 5C60A408+51630872+64841023+46CEFAEC 2250 Velvet suit, midnight
+piece suits 4E5807F7+51630872+64841023+46CEFAEC 2350 Satin suit, champagne
+piece suits F55363EF+75221A9C+64841023+46CEFAEC 2950 Leather suit, black
+piece suits 37979FF0+51630872+5D9EC191+20AB8366 1380 Wool suit, pewter
+piece suits 9519B992+51630872+64841023+46CEFAEC 1420 Wool suit, charcoal
+piece suits DD87277F+51630872+27947F2C+20AB8366 1450 Linen blazer and jeans, sand
+piece suits 214EAF15+51630872+5C73EC7F+B869F8F8 1450 Linen suit, periwinkle
+piece suits 480F1775+51630872+64841023+B869F8F8 1650 Smoking robe, black velvet
+tied caps D3FEEF8D1FA5B340 65 The Champ's cap, aqua
+piece caps 8C133A3A 240 Panama hat, cream
+piece caps 0C453595 220 Panama hat, sand
+piece caps C64F6B4E 190 Fedora, camel
+piece caps 3301ACB4 350 Captain's hat, black and gold
+piece caps 24BA27BC 160 Ranger hat, black leather
+piece caps F04BDB04 70 Bucket hat, black
+piece caps 9192606F 70 Bucket hat, wine
+piece caps 29879B8E 55 House cap, black
+piece caps DD7D80E0 55 House cap, sky blue
+piece shades B4C464E5 420 Aviators, black
+piece shades 14D06DCA 460 Aviators, gold and green
+piece shades F3B3C8EE 320 Classics, black
+piece shades 7714CE5E 380 Squares, black
+piece shades BC5FBDBC 320 Classics, white
+piece shades B9905F94 390 Rounds, amber
+piece shades CC94550E 390 Rounds, emerald
+piece watches 6E20495A 9400 Steel, onyx dial
+piece watches 6B9E37CE 9800 Steel, emerald dial
+piece watches 47B64335 8900 Steel diver, silver dial
+piece watches EF6CE5DE 24500 Heavy gold, onyx dial
+piece watches 98ED23E2 12500 Gold dress watch, black strap
+piece watches 1EF0FA0C 11200 Black and gold, onyx dial
+piece watches F56FAD41 5200 Dress watch, white dial
+piece watches A9F85EFF 6800 Chronograph, black steel
+piece watches ACF05763 3900 Square, black
+piece watches 00F86415 4200 Pilot, tan strap
+piece sneakers 1C75D7BE 240 Court low, white
+piece sneakers 924F1DEC 690 Strap high, black and gold
+piece sneakers C7000AAF 320 High top, violet
+piece sneakers A8E2CC61 320 High top, golden hour
+piece sneakers 389A6BD2 320 High top, blue and red
+piece sneakers EDEB2183 280 Runner, silver
+piece sneakers 6A0D350C 260 Runner, bordeaux
+piece sneakers 8BCC246A 230 Court low, gum sole
+piece sneakers 4E90BCBF 300 High top, cream
+piece sneakers 3F1D7CAA 360 High top, marble
+piece sneakers 96E40B0B 280 Runner, red and white
+piece sneakers EF3076C6 240 Runner, yellow
+piece sneakers B5E59D31 150 Canvas high top, olive
+piece loafers 20AB8366 740 Derby, dark brown
+piece loafers 46CEFAEC 760 Derby, black
+piece loafers B869F8F8 690 Loafers, espresso
+piece loafers D638D554 880 Boots, brown
+piece loafers 8E404A13 210 Leather sandals, tan

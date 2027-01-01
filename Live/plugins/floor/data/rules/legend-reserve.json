@@ -1,0 +1,38 @@
+{
+ "id": "legend-reserve",
+ "title": "Legend Reserve",
+ "cabinet": "Throne",
+ "type": "stepper3",
+ "reels": 3,
+ "rows": 3,
+ "coins": [ 1, 2, 3 ],
+ "denom": [ 5, 10, 25, 100 ],
+ "wild": "L",
+ "wildMult": 2,
+ "blank": null,
+ "lines": [
+  [ 1, 1, 1 ],
+  [ 0, 0, 0 ],
+  [ 2, 2, 2 ] ],
+ "groups": [],
+ "pays": {
+  "7": 100,
+  "L": 2000,
+  "DIA": 40,
+  "RUBY": 12,
+  "EMR": 6,
+  "BAR": 2
+ },
+ "strips": [
+  [ "EMR", "7", "EMR", "RUBY", "EMR", "RUBY", "DIA", "BAR", "DIA", "EMR", "BAR", "RUBY", "EMR", "L", "EMR", "BAR", "BAR", "DIA", "BAR", "DIA", "BAR", "RUBY", "7", "RUBY", "7", "RUBY", "BAR", "EMR", "BAR", "EMR", "BAR", "DIA", "BAR", "EMR", "RUBY", "BAR" ],
+  [ "BAR", "EMR", "BAR", "BAR", "DIA", "BAR", "BAR", "DIA", "EMR", "BAR", "7", "RUBY", "RUBY", "DIA", "DIA", "BAR", "BAR", "RUBY", "EMR", "EMR", "BAR", "RUBY", "7", "EMR", "L", "EMR", "EMR", "BAR", "BAR", "DIA", "RUBY", "EMR", "RUBY", "EMR", "7", "RUBY" ],
+  [ "EMR", "DIA", "RUBY", "EMR", "DIA", "BAR", "BAR", "RUBY", "L", "EMR", "EMR", "BAR", "BAR", "RUBY", "EMR", "7", "EMR", "EMR", "BAR", "RUBY", "BAR", "BAR", "EMR", "BAR", "EMR", "RUBY", "BAR", "BAR", "DIA", "BAR", "7", "RUBY", "DIA", "RUBY", "BAR", "EMR" ] ],
+ "names": {
+  "7": "Black seven",
+  "L": "Legend crest (wild, doubles)",
+  "DIA": "Diamond",
+  "RUBY": "Ruby",
+  "EMR": "Emerald",
+  "BAR": "Gold bar"
+ }
+}

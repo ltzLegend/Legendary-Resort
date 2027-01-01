@@ -1,0 +1,17 @@
+# Legendary Slots 45. UTF-8. Edits apply as a complete set on the next one-second poll.
+# axis is x, y or z. direction is the spin direction. axis_sign flips the host axis.
+# units is rad or deg. order is the game's Euler order. zero_deg offsets every stop.
+# inset_m moves all axles further behind the screen. rise_m offsets along screen up.
+enabled 1
+ambient 1
+blur 1
+axis x
+direction 1
+axis_sign 1
+units rad
+order 2
+zero_deg 0
+inset_m 0
+rise_m 0
+# One row for each registered pair. Exact 64-bit object keys in hex, sharp then blur.
+

@@ -1,0 +1,26 @@
+// ---- the game's own clubs in a golfer's hands (29 Dec 2026). A club is tied to one of his joints by the game itself, so it is where his hand is in the same picture.
+// Until 28 Dec the club was a thing of ours, put down by hand in every picture from where his hands had been: it came a picture late and swam beside them.
+const GAME_DRIVER: u64 = 0x9F7B9700132BA298; const GAME_PUTTER: u64 = 0x075FAA66CDA06B7F; const JOINT_AT: u64 = 0xBF1794B1E83F8039;
+/// The number the game knows a joint by where it tells the joint's place.
+fn joint_tag(n: &str) -> u64 { let mut h = 0u32; for b in n.bytes() { h = (h << 4).wrapping_add(b.to_ascii_uppercase() as u32); let g = h & 0xF000_0000; if g != 0 { h ^= g >> 24; } h &= !g; } (h % 0xFE8F + 0x170) as u64 }
+/// A joint's place and frame in the world, as the game last drew it.
+fn joint_frame(who: Id, joint: &str) -> Option<(V, clubs::Frame)> { let t = joint_tag(joint); let at = |o: V| raw(JOINT_AT, &[who.0, who.1, t, xy(o), f(o[2])]).and_then(point); let (o, x, y) = (at([0.0; 3])?, at([1.0, 0.0, 0.0])?, at([0.0, 1.0, 0.0])?); (ride::dot(ride::plus(x, o, -1.0), ride::plus(x, o, -1.0)) > 0.25).then(|| (o, clubs::frame(o, x, y))) }
+struct Club { key: u64, id: Id, joint: (&'static str, i32), asked: Option<Instant>, tried: Instant, said: bool }
+impl Club {
+    fn new(key: u64) -> Club { Club { key, id: Id::default(), joint: ("", -1), asked: None, tried: ago(5000), said: false } }
+    fn off(&mut self) { erase(&mut self.id, DELETE); self.asked = None; self.joint.1 = -1; }
+    /// It is in the world. The game's own clubs do not come by being asked for: asked for alone they were "not there" after four seconds, and yet they were made
+    /// at once when a thing of them was wanted (seen 29 Dec 2026). So it is asked for, and after a moment made whether it says it is there or not.
+    fn there(&mut self, who: Id) -> bool {
+        if ours(self.id, self.key) { return true } self.id = Id::default(); self.joint.1 = -1; let since = *self.asked.get_or_insert_with(Instant::now); let loaded = yes(LOADED, &[self.key]);
+        if !loaded { call(REQUEST, &[self.key, 0]); if since.elapsed().as_millis() < 150 { return false } } if self.tried.elapsed().as_millis() < 500 { return false } self.tried = Instant::now();
+        let Some(w) = place(who) else { return false }; let mut e = Id::default(); let ok = unsafe { spawnObject(self.key, Xyz(w[0], w[1], w[2] - 2.5, 0.0), &mut e) }; if !self.said || ok != 0 { self.said = true; log(&format!("club {:016X}: there {loaded}, made {ok} after {} ms", self.key, since.elapsed().as_millis())); }
+        if ok == 0 || !e.valid() { return false } call(TOUCH, &[e.0, e.1, 0, 0, 0]); call(MISSION, &[e.0, e.1, 1, 1]); self.id = e; true
+    }
+    /// In his hand: tied to the joint as it lies there in this moment of his move. With `rest` its head is kept on the ground as his wrists would keep it.
+    fn hold(&mut self, who: Id, joint: &'static str, l: clubs::Lies, rest: Option<clubs::Rest>) -> bool {
+        if !self.there(who) { return false } if self.joint.0 != joint || self.joint.1 < 0 { self.joint = (joint, raw(BONE, &[who.0, who.1, joaat(joint) as u64]).map_or(-1, |r| r[0] as u32 as i32)); } if self.joint.1 < 0 { return false }
+        let (p, t) = clubs::tie(l, rest.and_then(|_| joint_frame(who, joint)), rest);
+        call(TIE, &[self.id.0, self.id.1, who.0, who.1, self.joint.1 as u32 as u64, xy(p), f(p[2]), xy(t), f(t[2]), 0, 0, 0, 0, 2]); true
+    }
+}

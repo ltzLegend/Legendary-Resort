@@ -1,0 +1,22 @@
+# LegendaryHeadliner89: the steakhouse between THE BOARD and BACKSTAGE. Read again while the game runs.
+on yes
+# the lamps, and how strong they are at night and by day
+lamps 1.0
+power 80
+power_day 140
+# the candles on the faces round the tables, the light over his plate (parts of the power)
+glow 1.3
+table 2.2
+# guests at night and by day, waiters (three at most)
+night 14
+day 7
+waiters 3
+# flames on the grills (size, width) and on the candles
+flame 0.42
+wide 0.22
+candle 0.10
+# the piano, and all other noises (0 to 1)
+music 0.9
+sound 1.0
+# yes: write a line to the log every five seconds
+say no

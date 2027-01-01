@@ -1,0 +1,21 @@
+# LegendaryOasis91: the pool deck. Read again while the game runs.
+on yes
+# all lamps of this plugin; how strong the fires and the lights under water are at night
+lamps 1.0
+fire 320
+# the lamp under the canopy of every day bed
+canopy 110
+water 120
+# the light in the rims: seconds for one colour (ice, sapphire, champagne, sapphire)
+every 9
+# the emblem with the L on the floor of the lagoon and of the main pool: its own light by day and at night, 1 faint, 2 middling, 3 strong
+crest 1 2
+# flames on the fire tables (size, width)
+flame 0.30
+wide 0.16
+# guests: on the rims and on the islands at night, then by day
+guests 6 4 7 6
+# all noises (0 to 1)
+sound 1.0
+# yes: write a line to the log every five seconds
+say no

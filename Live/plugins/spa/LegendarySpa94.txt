@@ -1,0 +1,24 @@
+# Marée, the spa across from the gym. Read again every second or two while the game runs.
+on yes
+# steam in the steam room, mist over the warm pool and in the showers, bubbles, the rain's pressure (0 to 1)
+steam 0.9
+mist 0.22
+foam 0.7
+rain 0.42
+# size and width of the drops; the fine lines of the set's own rain (yes or no)
+drop 0.8
+spread 0.2
+lines no
+# how many are there (0 to 8), how loud it is (0 to 1)
+guests 8
+sound 1.0
+# finer places, in metres: in the water, on the benches, on the warm beds (height, back), on the table, the hands
+tub 0.0
+bench 0.0
+bed 0.0
+back 0.0
+table 0.0
+# how far along it he lies
+lie -0.2
+reach -0.24
+say no

@@ -1,0 +1,51 @@
+{
+ "id": "triple-legend",
+ "title": "Triple Legend",
+ "cabinet": "Heritage",
+ "type": "stepper1",
+ "reels": 3,
+ "rows": 3,
+ "coins": [ 1, 2, 3 ],
+ "denom": [ 1, 5 ],
+ "wild": "TL",
+ "wildMult": 3,
+ "blank": "--",
+ "strip": [ "TL", "--", "1B", "--", "R7", "--", "2B", "--", "B7", "--", "1B", "--", "3B", "--", "B7", "--" ],
+ "weights": [
+  [ 2, 5, 5, 5, 3, 4, 5, 4, 2, 5, 5, 4, 3, 6, 2, 4 ],
+  [ 2, 5, 5, 5, 2, 5, 5, 5, 2, 5, 5, 4, 3, 5, 2, 4 ],
+  [ 1, 6, 5, 5, 2, 5, 4, 5, 2, 5, 4, 5, 3, 6, 1, 5 ] ],
+ "groups": [
+  {
+   "key": "A7",
+   "symbols": [ "R7", "B7" ]
+  },
+  {
+   "key": "AB",
+   "symbols": [ "3B", "2B", "1B" ]
+  } ],
+ "pays": {
+  "TL": [ 1000, 2000, 5000 ],
+  "R7": [ 150, 300, 450 ],
+  "B7": [ 100, 200, 300 ],
+  "A7": [ 60, 120, 180 ],
+  "3B": [ 40, 80, 120 ],
+  "2B": [ 20, 40, 60 ],
+  "1B": [ 10, 20, 30 ],
+  "AB": [ 5, 10, 15 ],
+  "C2": [ 10, 20, 30 ],
+  "C1": [ 2, 4, 6 ]
+ },
+ "names": {
+  "TL": "Legend crest (wild, triples)",
+  "R7": "Red seven",
+  "B7": "Blue seven",
+  "A7": "Any three sevens",
+  "3B": "Triple bar",
+  "2B": "Double bar",
+  "1B": "Single bar",
+  "AB": "Any three bars",
+  "C2": "Any two Legends",
+  "C1": "Any one Legend"
+ }
+}

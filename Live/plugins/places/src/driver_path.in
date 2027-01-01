@@ -1,0 +1,118 @@
+// Club path in site metres. Body motion stays on the four existing driver clips.
+// Samples from the D trial, 2560x1440, player at tee 2, guest at tee 1.
+#[derive(Default)]
+struct DriverPath { plane: Option<FlightPlane>, last: Option<(V,V)>, when: Option<Instant> }
+#[derive(Clone,Copy)]
+struct FlightPlane { down: V, turn: V, bias: f32, slide: f32 }
+const DRIVER_CONTACT:f32=0.380;
+const DRIVER_LEN:f32=0.9948;
+const DRIVER_FACE:f32=0.0119;
+const DRIVER_TOE:f32=0.09144;
+fn driver_cross(a:V,b:V)->V {
+    [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
+}
+fn driver_ok(p:V)->bool {p.iter().all(|k|k.is_finite())}
+fn driver_len(p:V)->f32 {ride::dot(p,p).sqrt()}
+fn driver_smooth(t:f32)->f32 { let x=t.clamp(0.,1.);x*x*(3.-2.*x) }
+impl FlightPlane {
+    fn at_address(tee:V,grip:V,turn:f32)->Option<Self> {
+        let (s,c)=turn.to_radians().sin_cos();
+        let a=[c,s,0.];let p=ride::plus(tee,grip,-1.);
+        let h=ride::dot(p,a);
+        let q=ride::plus(p,a,-h);
+        let across=ride::dot(q,q)-DRIVER_TOE*DRIVER_TOE;
+        if !driver_ok(p)||!turn.is_finite()||across<0.4||h.abs()>0.5||p[2]>-0.38{return None}
+        let along=(across+h*h-DRIVER_FACE*DRIVER_FACE).sqrt();
+        if !(0.69..1.33).contains(&along) {return None}
+        let e=ride::unit(ride::plus(q,driver_cross(a,q),DRIVER_TOE/across.sqrt()));
+        Some(Self{down:e, turn:a, bias:h.atan2(across.sqrt())-DRIVER_FACE.atan2(along),
+            slide:(along-DRIVER_LEN).clamp(-0.045,0.045)})
+    }
+    fn basis(self,angle:f32)->(V,V){
+        let (s,c)=(angle+self.bias).sin_cos();
+        (std::array::from_fn(|i|self.down[i]*c+self.turn[i]*s),
+         std::array::from_fn(|i|self.turn[i]*c-self.down[i]*s))
+    }
+}
+// Monotone cubic with continuous angular velocity. Angles are unwrapped.
+// The timestamps are normalized clip positions, independent of presentation rate.
+fn shaft_angle(u:f32)->f32 {
+    const PATH:[(f32,f32,f32);11]=[
+        (0.,-2.,0.),(0.050,-2.,0.),(0.124,-38.,-850.),(0.206,-114.,-990.),
+        (0.287,-194.,0.),(0.332,-147.,2500.),(0.357,-79.,3450.),
+        (DRIVER_CONTACT,0.,3650.),(0.412,111.,2780.),(0.461,189.,680.),(0.508,206.,0.)];
+    let t=u.clamp(0.,0.508);
+    for w in PATH.windows(2){
+        let (a,y0,d0)=w[0];let (b,y1,d1)=w[1];
+        if t<=b {
+            let h=b-a;let x=(t-a)/h;
+            let v=y0+(y1-y0)*driver_smooth(x)+h*x*(1.-x)*(d0*(1.-x)-d1*x);
+            return v.to_radians()
+        }
+    }
+    206_f32.to_radians()
+}
+fn driver_action(started:&mut bool,playing:bool,phase:f32,time:f32)->u8 {
+    if playing && phase.is_finite() && phase>0. && phase<DRIVER_CONTACT {*started=true;}
+    if playing && *started && time>0.15 && (DRIVER_CONTACT..0.68).contains(&phase){return 1}
+    if time>3.8 || (time>0.18 && playing && phase>=0.68) {return 2}
+    0
+}
+/// From one way of pointing towards another, `most` radians at a time. Where the two lie nearly opposite, the way goes past the front of him.
+fn driver_turn(old:V,new:V,front:V,most:f32)->V {
+    let far=ride::dot(old,new).clamp(-1.,1.).acos();
+    if far<=most || !driver_ok(old) {return new}
+    let to=if far>1.9 {front}else{new};
+    let k=ride::dot(old,to).clamp(-1.,1.);
+    let side=ride::plus(to,old,-k);
+    if driver_len(side)<0.02 {return new}
+    let side=ride::unit(side);let (s,c)=most.min(k.acos()).sin_cos();
+    ride::unit(std::array::from_fn(|i|old[i]*c+side[i]*s))
+}
+impl DriverPath {
+    fn solve(&mut self,tee:V,turn:f32,grip:V,phase:Option<f32>,base:bool,physical:Option<(V,V)>)->Option<ride::Lie>{
+        if !driver_ok(grip)||!driver_ok(tee)||!turn.is_finite() {return None}
+        if base || self.plane.is_none(){
+            if let Some(home)=FlightPlane::at_address(tee,grip,turn){self.plane=Some(home)}
+        }
+        let p=self.plane?;
+        let dt=self.when.replace(Instant::now()).map_or(0.,|t|t.elapsed().as_secs_f32()).min(0.1);
+        let u=phase.unwrap_or(0.);
+        if !u.is_finite(){return None}
+        let (mut d,mut face)=p.basis(shaft_angle(u));
+        let mut at=ride::plus(grip,d,p.slide);
+        // Follow the actual hands on the single-handed reset and the held finish.
+        // Through impact, club pitch comes exclusively from the rotating address plane.
+        let blend=if let Some(x)=phase{driver_smooth((x-0.47)/0.13)}else if base{0.}else{1.};
+        if blend>0. {
+            if let Some((l,r))=physical {
+                let v=ride::plus(l,r,-1.);
+                if (0.33..1.8).contains(&driver_len(v)) && driver_len(ride::plus(r,grip,-1.))<0.96 {
+                    let g=ride::unit(v); let w=ride::mixed(d,g,blend);
+                    if driver_len(w)>0.10 {
+                        d=ride::unit(w);
+                        at=ride::mixed(at,ride::plus(r,d,0.03),blend);
+                        let a=if let Some((_,old))=self.last {old}else{face};
+                        let f=ride::plus(a,d,-ride::dot(d,a));
+                        face=if driver_len(f)>0.08{ride::unit(f)}else{
+                            let r=if d[2].abs()<0.93{[0.,0.,1.]}else{[1.,0.,0.]};
+                            ride::unit(driver_cross(d,r))
+                        };
+                    }
+                }
+            }
+        }
+        // Outside the stroke the club never jumps: the finish leaves it over his shoulder and the next clip has it at his feet, so it swings down in front of him.
+        if phase.map_or(true,|x|x>=0.6) {
+            if let Some((old,was))=self.last {
+                let to=driver_turn(old,d,ride::unit([p.down[0],p.down[1],0.05]),6.5*dt);
+                if ride::dot(to,d)<0.9999 {
+                    d=to;at=ride::plus(if blend>0.5{physical.map_or(grip,|(_,r)|r)}else{grip},d,if blend>0.5{0.03}else{p.slide});
+                    let f=ride::plus(was,d,-ride::dot(d,was));if driver_len(f)>0.08{face=ride::unit(f)}
+                }
+            }
+        }
+        self.last=Some((d,face));
+        Some(ride::Lie{at,ahead:face,up:d.map(|x|-x)})
+    }
+}

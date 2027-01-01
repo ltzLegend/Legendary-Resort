@@ -1,0 +1,13 @@
+# Legendary Lanes, the bowling house north of the lagoon. Read again every second or two while the game runs.
+on yes
+# its lamps (1 as built, 0 off)
+lamps 1.0
+# of these: the lamps of the hall, the ones before the masks, the ones over the pins (1 as built each)
+hall 0.7
+masks 0.35
+pins 4.0
+# how loud it is (0 to 1), how many people are in it (0 to 24), on how many lanes guests bowl by themselves (0 to 3)
+sound 1.0
+guests 24
+bowlers 3
+say no

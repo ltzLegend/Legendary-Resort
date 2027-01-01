@@ -1,0 +1,60 @@
+// ---- the garage "The Collection"
+const UNTIE: u64 = 0x4071352C9B321629; const SEAT_HIM: u64 = 0x61E3F9C208A4F29D;
+/// His own, not stolen, unlocked, and without the two locks that newer cars have before a certain point of the story ("Clone Key", "security features that you can't bypass yet").
+fn unlocked(c: Id) { let Id(a, b) = c; call(HIS_CAR, &[a, b, 1]); call(STOLEN, &[a, b, 0]); call(DOORS, &[a, b, 1]); call(0xE0EF4FFB6A7C23C7, &[a, b, 0]); call(0xEF7185CF3B34C7C6, &[a, b, 0]);
+    // and without a tracker: that is a part like a rim, and it brings the police after a minute wherever he drives
+    for part in [0x8BC8_BE8Du64, 0x3A40_2C7E, 0xBCD8_A25F, 0x6CFD_DD3E, 0x2147_F71C, 0x8C57_0222] { call(0xBAF45734DD937C4E, &[a, b, part]); } }
+/// A car in its bay or on the disc.
+struct Car { id: Id, key: u64, mid: V, since: Instant, bad: u8, held: bool, gone: bool, /** its engine is on */ runs: bool, /** he sits at the wheel */ at_wheel: bool }
+impl Car {
+    fn new() -> Car { Car { id: Id::default(), key: 0, mid: [0.0; 3], since: ago(9000), bad: 0, held: true, gone: false, runs: false, at_wheel: false } }
+    /// The middle of the car over the ground, and how far its tyres hang under its own middle.
+    fn measure(key: u64) -> V { #[repr(C, align(16))] #[derive(Default)] struct Out([f32; 4]); let (mut lo, mut hi) = (Out::default(), Out::default()); call(SIZE, &[key, &mut lo as *mut Out as u64, &mut hi as *mut Out as u64]); [(lo.0[0] + hi.0[0]) / 2.0, (lo.0[1] + hi.0[1]) / 2.0, -lo.0[2].clamp(-2.0, 0.0)] }
+    fn stand(&self, at: V, look: [f32; 2], up: f32) { if !self.id.valid() { return } let h = heading(look); let p = world(at); let (c, q) = (h.cos(), h.sin()); let w = [p[0] - (self.mid[0] * c - self.mid[1] * q), p[1] - (self.mid[0] * q + self.mid[1] * c), at[2] + self.mid[2] + up]; let Id(a, b) = self.id; call(SET_POS, &[a, b, xy(w), f(w[2]), 0, 0, 0, f(-1.0)]); call(HEADING, &[a, b, f(h)]); }
+    fn keep(&mut self, key: u64, parts: &[u32], at: V, look: [f32; 2], up: f32) -> bool {
+        if self.gone || self.bad > 3 || self.since.elapsed().as_millis() < 700 { return false }
+        if self.id.valid() { if self.since.elapsed().as_millis() > 2500 { self.since = Instant::now(); if !ours(self.id, self.key) { self.id = Id::default(); } } return false } self.since = Instant::now();
+        if !have(key) { if !yes(VALID, &[key]) { self.bad = 9; log(&format!("the game does not know the car {key:016X}")); } return false } self.mid = Car::measure(key); let w = world(at); let mut e = Id::default();
+        if unsafe { spawnVehicle(key, Xyz(w[0], w[1], w[2] + 1.0, 0.0), heading(look), &mut e) } == 0 || !e.valid() { self.bad += 1; return true } let Id(a, b) = e; call(MISSION, &[a, b, 1, 1]); call(FREEZE, &[a, b, 1]); self.id = e; self.key = key; self.held = true; self.stand(at, look, up);
+        for &p in parts { unsafe { addVehiclePart(e, p); } } call(DIRT, &[a, b, 0]); call(DOORS, &[a, b, 1]); call(ENGINE, &[a, b, 0, 1, 0]); unlocked(e); call(RELEASE, &[key]); true
+    }
+    /// He may get in: the car stands on its own wheels.
+    fn loose(&mut self) { if self.held && self.id.valid() { self.held = false; unlocked(self.id); call(FREEZE, &[self.id.0, self.id.1, 0]); call(ON_GROUND, &[self.id.0, self.id.1, 0, 0]); } }
+    /// The key is in it: without this the game takes the car for a stolen one with an alarm it cannot get past, and nothing happens.
+    fn start(&mut self) { if self.runs || !self.id.valid() { return } self.runs = true; let Id(a, b) = self.id; unlocked(self.id); call(0x17C5DC7CEAB64580, &[a, b, 1]); call(ENGINE, &[a, b, 1, 1, 0]); }
+    fn hold(&mut self) { if !self.held && self.id.valid() { self.held = true; let Id(a, b) = self.id; if self.runs { self.runs = false; call(0x17C5DC7CEAB64580, &[a, b, 0]); call(ENGINE, &[a, b, 0, 1, 0]); } call(FREEZE, &[a, b, 1]); } }
+    /// It is out on the road: the game's again, and his.
+    fn away(&mut self) { let mut c = self.id; call(LET_GO, &[&mut c as *mut Id as u64]); self.id = Id::default(); self.gone = true; }
+    fn off(&mut self) { if self.id.valid() && yes(EXISTS, &[self.id.0, self.id.1]) { erase(&mut self.id, CAR_DELETE); } *self = Car::new(); }
+}
+fn cars_file() -> std::path::PathBuf { mods().parent().and_then(|p| p.parent()).map(|p| p.join(if watched() { "LegendaryGarage-test.txt" } else { "LegendaryGarage.txt" })).unwrap_or_default() }
+struct Garage { near: bool, t: f32, open: bool, slats: Vec<Piece>, rotor: Piece, cars: Vec<Car>, his: Vec<Kept>, turn: Hum, wash: Hum, said: Instant, left: Option<Instant>, note: Option<(String, Instant)> }
+impl Garage {
+    fn new() -> Garage { Garage { near: false, t: 0.0, open: false, slats: (0..12).map(|_| Piece::new(SLAT)).collect(), rotor: Piece::new(ROTOR), cars: (0..9).map(|_| Car::new()).collect(), his: vec![], turn: Hum::new("garage/turntable_loop", ROUND, 13.0), wash: Hum::new("garage/washer_loop", [-50.2, -8.4, 3.4], 14.0), said: ago(60000), left: None, note: None } }
+    fn load(&mut self) { self.his = std::fs::read_to_string(cars_file()).map(|t| read(&t)).unwrap_or_default(); if !self.his.is_empty() { log(&format!("{} of his own cars in The Collection", self.his.len())); } }
+    fn save(&self) { if std::fs::write(cars_file(), write(&self.his)).is_err() { log("his cars could not be written down"); } }
+    /// What stands at place `n` (0 the disc, 1 to 8 the bays): the model and its parts.
+    fn what(&self, n: usize) -> Option<(u64, Vec<u32>, String)> { if n == 0 { return Some((CARS[0].1, vec![], CARS[0].0.into())) } match bay(n, self.his.len()) { In::His(k) => Some((self.his[k].key, self.his[k].parts.clone(), "your car".into())), In::House(k) => Some((CARS[k].1, vec![], CARS[k].0.into())), In::Free => None } }
+    fn spot(n: usize, a: f32) -> (V, [f32; 2]) { if n == 0 { let t = a.to_radians(); (ROUND, [t.cos(), t.sin()]) } else { BAYS[n - 1] } }
+    fn leave(&mut self) { for p in &mut self.slats { p.off(); } self.rotor.off(); for c in &mut self.cars { c.off(); } self.turn.end(); self.wash.end(); self.near = false; self.t = 0.0; self.open = false; self.left = Some(Instant::now()); }
+    /// The car he sits in, if it is one of ours.
+    fn step(&mut self, me: Id, feet: V, foot: bool, getting: bool, his_car: Id, clock: f32, dt: f32, turn: usize, set: &Settings, made: &mut bool, order: &str) {
+        if !self.near { self.near = true; self.load(); log("he comes to the garage"); }
+        // ---- the door
+        let want = at_door(feet, self.open) || order.starts_with("door"); if want != self.open { self.open = want; noise("garage/door", [-60.0, -21.4, 4.2], 34.0, 0.8 * set.sound, false); }
+        let was = self.t; self.t = (self.t + if self.open { dt } else { -dt }).clamp(0.0, DOOR_S); let s = slats(self.t); for k in 0..12 { let at = [-60.0, s[k][0], s[k][1]]; let new = !self.slats[k].standing(); if !*made { *made |= self.slats[k].keep(at, 0.0, 130); }
+            if self.slats[k].standing() && (new || was != self.t || turn % 60 == 0) { let e = self.slats[k].id; set_at(e, at); call(TILT, &[e.0, e.1, f(s[k][2].to_radians()) | f(0.0) << 32, f((-20.0f32).to_radians()), 2, 1]); } }
+        // ---- the disc and the cars
+        let a = (clock * 9.0) % 360.0; let inn = gap(feet, MIDDLE[GARAGE]) < 46.0; if !*made { *made |= self.rotor.keep(ROUND, a, 90); } let him_on = !self.cars[0].held || self.cars[0].gone; if !him_on { self.rotor.put(ROUND, a + 90.0); }
+        let near = (0..9).filter_map(|n| { let c = &self.cars[n]; if !c.id.valid() { return None } let g = gap(place(c.id).map(local)?, feet); (g < 3.0).then_some((n, g)) }).min_by(|a, b| a.1.total_cmp(&b.1)).map(|q| q.0);
+        for n in 0..9 { let Some((key, parts, _)) = self.what(n) else { continue }; let (at, look) = Garage::spot(n, a); let up = set.car + if n == 0 { 0.0 } else { -0.01 }; if inn && !*made { *made |= self.cars[n].keep(key, &parts, at, look, up); } let c = &mut self.cars[n]; if !c.id.valid() { continue }
+            if c.held { if n == 0 { c.stand(at, look, up); } let reach = if n == 0 { 3.9 } else { 3.3 }; if foot && gap(feet, at) < reach && (feet[2] - at[2]).abs() < 1.5 { c.loose(); } }
+            else { let p = place(c.id).map(local); let far = p.map_or(99.0, |p| gap(p, at)); if c.id == his_car && !foot { if !c.at_wheel { c.at_wheel = true; c.start(); /* put into the seat he has just got into: that ends the game's own search for a way past the alarm */ call(SEAT_HIM, &[me.0, me.1, c.id.0, c.id.1, -1i32 as u32 as u64]); log(&format!("he sits at the wheel of the car in place {n}")); } } else { c.at_wheel = false; if getting && near == Some(n) { c.start(); } } if c.id == his_car { if far > 24.0 { log(&format!("he has taken a car out of place {n}")); c.away(); noise("garage/key", at, 10.0, 0.5 * set.sound, false); } } else if far < 0.6 && gap(feet, at) > 6.5 { c.stand(at, look, up); c.hold(); } else if far > 60.0 { c.away(); } } }
+        let d = gap(feet, ROUND); self.turn.step(if inside(feet) && !him_on { 0.22 * set.sound * (1.0 - d / 16.0).clamp(0.0, 1.0) } else { 0.0 }, dt); self.wash.step(if inside(feet) { 0.18 * set.sound } else { 0.0 }, dt);
+    }
+    /// A car that is not one of ours, stands in here, and he has got out of it: it can stay.
+    fn stranger(&self, feet: V, foot: bool) -> Option<Id> { if !foot || !inside(feet) || self.his.len() >= HIS.len() { return None } let c = raw(LAST_CAR, &[]).map(|r| Id(r[0], r[1])).filter(|c| c.valid() && yes(EXISTS, &[c.0, c.1]))?; if self.cars.iter().any(|q| q.id == c) { return None } let p = place(c).map(local)?; (inside(p) && gap(p, feet) < 5.0).then_some(c) }
+    fn take_in(&mut self, c: Id) -> bool { let key = raw(MODEL, &[c.0, c.1]).map_or(0, |m| m[0]); if key == 0 { return false } let mut l = vec![0u32; 512]; let n = unsafe { getVehicleParts(c, l.as_mut_ptr(), 512) }; l.truncate(n.clamp(0, 512) as usize); let k = self.his.len(); let b = HIS[k]; self.his.push(Kept { key, parts: l }); self.save();
+        self.cars[b].off(); let mut e = c; call(MISSION, &[c.0, c.1, 1, 1]); erase(&mut e, CAR_DELETE); log(&format!("his car {key:016X} stays in bay {b}, {n} parts")); true }
+    fn give_back(&mut self, n: usize) { if let In::His(k) = bay(n, self.his.len()) { for b in HIS.iter().take(self.his.len()) { self.cars[*b].off(); } self.his.remove(k); self.save(); } }
+}

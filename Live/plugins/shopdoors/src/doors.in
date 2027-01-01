@@ -1,0 +1,8 @@
+// written by shops136.py
+pub const DOORS: [Door; 5] = [
+    Door { name: "95_south", at: [-205.6681, 3030.4644, 4.470], wide: 2.20, leaves: [Leaf { key: 0x57F7DBC193FEDB59, at: [-205.50262, 3031.46784, 4.4700], shut: 79.364, open: 165.364 }, Leaf { key: 0x856803960388924F, at: [-205.83358, 3029.46095, 4.4700], shut: 79.364, open: -6.636 }] },
+    Door { name: "95_north", at: [-207.1739, 3015.7133, 4.470], wide: 2.20, leaves: [Leaf { key: 0x620DECD6960F4C22, at: [-207.13598, 3016.72959, 4.4700], shut: 72.135, open: 158.135 }, Leaf { key: 0x6914BE55218CCE39, at: [-207.21173, 3014.69700, 4.4700], shut: 72.135, open: -13.865 }] },
+    Door { name: "86_board", at: [-181.2051, 3076.5534, 4.470], wide: 2.60, leaves: [Leaf { key: 0x28EFD35156864BA1, at: [-180.34000, 3077.40945, 4.4700], shut: 115.302, open: 201.802 }, Leaf { key: 0x02E44C849E328CE8, at: [-182.07014, 3075.69744, 4.4700], shut: 115.302, open: 28.802 }] },
+    Door { name: "89_headliner", at: [-192.5453, 3066.2082, 4.470], wide: 2.20, leaves: [Leaf { key: 0x51182BD3ADCE1C17, at: [-191.97308, 3067.04891, 4.4700], shut: 104.239, open: 190.239 }, Leaf { key: 0x648391C68968BF72, at: [-193.11751, 3065.36741, 4.4700], shut: 104.239, open: 18.239 }] },
+    Door { name: "94_maree", at: [-96.6225, 3098.8582, 7.030], wide: 2.40, leaves: [Leaf { key: 0x6BACB71F7CDBC4D8, at: [-95.57291, 3098.47614, 7.0300], shut: 180.000, open: 266.000 }, Leaf { key: 0xEFA51331A847C109, at: [-97.67218, 3099.24022, 7.0300], shut: 180.000, open: 94.000 }] },
+];

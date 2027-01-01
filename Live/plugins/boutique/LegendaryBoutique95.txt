@@ -1,0 +1,15 @@
+# The Legendary Boutique on the promenade, in the hotel wing. Read again every second or two while the game runs.
+on yes
+# its sixteen lamps (1 as built, 0 off)
+lamps 1.0
+# how loud it is (0 to 1), how many people are in it (0 to 8)
+sound 1.0
+guests 8
+# everything on the house (yes or no)
+free no
+# how the house's cap sits on his head: up, ahead, aside (metres), then its turn (degrees)
+cap 0.077 -0.005 0 0 90 0
+# The shelves can be filled anew: lines like
+#   piece hoods F327EF58 180 The Champ's hoodie, white
+# (rails: hoods jackets suits caps shades watches sneakers loafers); without any the shop has its own list.
+say no

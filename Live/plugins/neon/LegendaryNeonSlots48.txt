@@ -1,0 +1,26 @@
+# Legendary Neon Slots 48 / live settings
+# The plugin rereads this file beside the ASI once a second.
+# Keep every key, use whole numbers, and save the whole file together.
+# enabled 0/1 affects highlights only, never the steady glass.
+enabled=1
+# Percent strengths (0-150). Glow includes the halos around the moving cores.
+cores=100
+glow=100
+carpet=100
+chair=100
+# Time in milliseconds per chase, pulse and entire win sweep.
+# Each station has a slight variation. Keep spin faster than idle.
+idle_ms=5100
+spin_ms=1040
+pulse_ms=7300
+win_ms=2450
+# Near radius in centimetres, 100-1400. Count 1-12.
+radius_cm=1400
+count=12
+# Event safety timeout for missing stop / leave. 1000-120000 ms.
+timeout_ms=30000
+# Mirror 45 automatic reel cycles, and wait for final reel to settle on stop.
+# Set both to 0 to use explicit events with instant awards only.
+ambient45=1
+settle45=1
+

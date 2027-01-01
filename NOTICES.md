@@ -1,0 +1,8 @@
+# Code and data notices
+
+The root license covers the project's own source code in this checkout. Third-party material keeps its original notices and terms. The game, externally supplied assets, recordings, screenshots, music, fonts and separate runtime packages are outside this code license.
+
+- [ViceHook adaptation](Live/THIRD-PARTY.md) and the original [SDK license](release/base/App/sdk/LICENSE) and [notices](release/base/App/sdk/NOTICE.md) cover the SDK references and animation integration. Some names, IDs and signatures in the Rust bindings were adapted from the ScriptHook VI NativeDB via ViceHook. The [attribution and CC BY 4.0 terms](release/base/App/sdk/NOTICE.md) apply to those entries.
+- [Archive library license](release/base/App/sdk/vicerpf/LICENSE), [archive notices](release/base/App/sdk/vicerpf/THIRD_PARTY_NOTICES.md), [loader license](release/base/App/sdk/loader/LICENSE), [loader notices](release/base/App/sdk/loader/THIRD_PARTY_NOTICES.md) and [Linux information](release/resort/linux/ABOUT.txt) are reproduced from the player package. See [ViceHook](https://github.com/0x000NULL/vicehook) and [vicerpf](https://github.com/0x000NULL/vicerpf) for upstream sources.
+- The [launcher credit](release/welcome/art/Launcher-credit.txt) describes the media in the separate playable download. The launcher source here uses local paths. No audio, photos, game archives or runtime executables ship in this checkout.
+- Three original binary data tables are compiler inputs for the dice motion, progressive display and roulette board. They are loaded by Rust's `include_bytes!` at build time.

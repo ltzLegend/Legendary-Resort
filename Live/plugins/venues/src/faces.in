@@ -1,0 +1,24 @@
+// made from the names of the people models the game has
+const DJ_W: [u64; 2] = [0x7C6C790DADCBF05B, 0x923D219D436CB42E];
+const DJ_M: [u64; 2] = [0x10106997722B9FDF, 0x9E92AC21F3AA63A7];
+const CREW: [u64; 2] = [0x6792F60A8948C555, 0x69D4B6177BB105C4];
+const CAPTAIN: [u64; 2] = [0x2DC8B5A4BD0C556B, 0x63F6990A2891EF6A];
+const ABOARD: [u64; 9] = [0xF445696978A971D6, 0xA2EFDCFD54060A34, 0x2F494440329FBCE4, 0x7059B405E39238C3, 0xF445696978A971D6, 0xF383E91505DB5484, 0x88CAB7C4D35409AE, 0xA2EFDCFD54060A34, 0x9E64B8BEF9416991];
+const FAMILY: [u64; 9] = [0x99639DB7E96597F0, 0xC0234446BB032630, 0x9E64B8BEF9416991, 0x5E71AA00C46D8770, 0x14025792E77E3CF0, 0xF383E91505DB5484, 0x2F494440329FBCE4, 0x702D0B73C40FB133, 0x2AE01AB3BD591774];
+const OFFICIANT: [u64; 1] = [0x05FE32FB3876D61D];
+const GROOM: [u64; 1] = [0x37E46824DE0001A9];
+const BRIDE: [u64; 1] = [0x2F494440329FBCE4];
+const CAMERA: [u64; 1] = [0x07F4C803D9744B83];
+/// In the water: those of the pool deck.
+const WET_W: [u64; 6] = [0xAC4BAF73C30F4990, 0x501AD647ECB69ED3, 0x88CAB7C4D35409AE, 0x21B70666A2511C22, 0xE81F045CEE8719B0, 0xA6FFE863FF226DFF]; const WET_M: [u64; 6] = [0x6711F5ABD530E273, 0xF65CF1AC7DC16C98, 0xE1CDD04DE0213000, 0x713815A915DB4A0A, 0xAD10AAE9DA5F8EBE, 0xE1CDD04DE0213000];
+/// Whom the game is asked for: the model, and whether it is a woman.
+fn face(d: Does, i: usize, k: usize, night: bool) -> (u64, bool) {
+    let woman = (k / 3 + i) % 2 == 0; match d {
+        Does::Decks => if night == (k % 2 == 0) { (DJ_W[night as usize], true) } else { (DJ_M[night as usize], false) }, Does::Barman => (CREW[k % 2], k % 2 == 0), Does::Crew => (CREW[(k + 1) % 2], k % 2 != 0), Does::Captain => (CAPTAIN[(k % 3 == 2) as usize], k % 3 == 2),
+        Does::Spa => if i % 2 == 0 { (WET_W[k % 6], true) } else { (WET_M[k % 6], false) }, Does::Officiant => (OFFICIANT[0], true), Does::Bride => (BRIDE[k % BRIDE.len()], true), Does::Groom => (GROOM[k % GROOM.len()], false), Does::Camera => (CAMERA[0], false),
+        Does::Pew => (FAMILY[(i * 4 + k) % FAMILY.len()], woman), _ => (ABOARD[(i * 2 + k) % ABOARD.len()], woman) }
+}
+const TABLE: u64 = 0xD58B04639A20908B; const SPEAKER: u64 = 0xB3B0050FD90F3E6D; const VEIL: u64 = 0xE95B4563007BE0B4; const BOUQUET: u64 = 0x53D492178118D8AC;
+const CONFETTI: [u64; 4] = [0x65000C09F43B2534, 0x7DB5C6F53DBC8F0B, 0x8D3555B42D1D7F21, 0x6D13FE621F86D059]; const PETALS: [u64; 3] = [0xD0CA09FA0BFE0E16, 0x38BA72DEF9186AA3, 0x3C838B8C7992E2D1];
+/// Before the main doors, where the valet brings the cars.
+const FRONT: (V, [f32; 2]) = ([-1.00, -31.40, 2.75], [1.0, 0.0]);   // the second lane of the drive: nothing stands before the bonnet there

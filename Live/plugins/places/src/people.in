@@ -1,0 +1,51 @@
+// ---- who is asked for
+/// Golfers and lounge guests in club wear, women and men by turns.
+const CLUB: [u64; 6] = [0x667AC671EED6C152, 0x33306C8F7A86F8F4, 0xC0234446BB032630, 0x99639DB7E96597F0, 0x667AC671EED6C152, 0x33306C8F7A86F8F4];
+const GUESTS: [u64; 9] = [0x9E64B8BEF9416991, 0x5E71AA00C46D8770, 0x14025792E77E3CF0, 0xF383E91505DB5484, 0x2F494440329FBCE4, 0x702D0B73C40FB133, 0x2AE01AB3BD591774, 0xA2EFDCFD54060A34, 0xF445696978A971D6];
+/// In the water and at the slides: those of the pool deck.
+const WET: [u64; 12] = [0xAC4BAF73C30F4990, 0x6711F5ABD530E273, 0x501AD647ECB69ED3, 0xF65CF1AC7DC16C98, 0x88CAB7C4D35409AE, 0xE1CDD04DE0213000, 0x21B70666A2511C22, 0x713815A915DB4A0A, 0xE81F045CEE8719B0, 0xAD10AAE9DA5F8EBE, 0xA6FFE863FF226DFF, 0xE1CDD04DE0213000];
+const SPORT: [u64; 2] = [0x8663B8E201A1154E, 0x5398651FC7A6673A]; const MECHANIC: u64 = 0x203B84A16BA6BC77; const BARMAN: [u64; 2] = [0xF1A4A15A3C5F920C, 0xAC97ADEDD3E53F90]; /// The hotel's bellman: at the gate, before the doors, beside the carts.
+const BELLMAN: u64 = 0x241522BF3D5AF566;
+const BARBERS: [u64; 2] = [0xF1A4A15A3C5F920C, 0xAC97ADEDD3E53F90];
+/// Sports clothes: the game's own active wear, men and women.
+const GYM_M: [u64; 4] = [0x4554DD7544D4916D, 0xCDE2077F65E4A194, 0x0323EA959DAF6D5C, 0x5CAAD4E2E9561012]; const GYM_F: [u64; 4] = [0x71458D0B04B43BE6, 0x34AC974D6DDD663E, 0x58130CFE9073CD8A, 0x4F33141A79CA42D0];
+fn face(d: Does, i: usize, k: usize) -> u64 { match d { Does::Train => GYM_M[(i + k) % 3], Does::Stretch => GYM_F[(i + k) % 3], Does::Coach => SPORT[(i + k) % 2],
+    Does::Queue | Does::Watch => WET[(i * 5 + k) % WET.len()], Does::Guide | Does::Lifeguard => SPORT[(i + k) % 2], Does::Golfer | Does::Sofa => CLUB[(i * 3 + k) % CLUB.len()], Does::Barman => BARMAN[k % 2], Does::Mechanic | Does::Washer => MECHANIC,
+    Does::Barber | Does::Shiner => BARBERS[(i + k) % 2], Does::Valet => BELLMAN, Does::Photo | Does::Bench | Does::Admire | Does::Stool | Does::Customer | Does::Waiting | Does::Shined => GUESTS[(i * 4 + k) % GUESTS.len()] } }
+#[derive(Clone, Copy, PartialEq, Debug)] enum Life { None, Loading, Coming, Shown, Going }
+struct Guest { key: u64, id: Id, life: Life, since: Instant, act: u32, turn: u32, until: f32, alpha: i32, bad: u32, /** how far his swing was at the last look */ swing: f32, name: &'static str, /** began once more after he was put in his place */ again: bool }
+const STAND: f32 = 1.045;
+impl Guest {
+    fn new() -> Guest { Guest { key: 0, id: Id::default(), life: Life::None, since: ago(9000), act: 0, turn: 0, until: 0., alpha: 0, bad: 0, swing: 0.0, name: "", again: false } }
+    fn go(&mut self, l: Life) { self.life = l; self.since = Instant::now(); }
+    fn ms(&self) -> u128 { self.since.elapsed().as_millis() }
+    fn spot(i: usize, s: &Settings) -> (V, [f32; 2], Does) { let p = PEOPLE[i]; let mut at = p.at; if let Some(k) = MOVES.iter().position(|m| m.1 == p.does) { let m = s.shift[k]; at = [at[0] + p.look[0] * m[1], at[1] + p.look[1] * m[1], at[2] + m[0]]; } (at, p.look, p.does) }
+    fn begin(&mut self, i: usize, name: &'static str, s: &Settings) {
+        let (at, look, does) = Guest::spot(i, s); let Id(a, b) = self.id; self.act = joaat(name); self.name = name; let w = world(at);
+        if does.sits() { call(AT_SEAT, &[a, b, self.act as u64, xy(w), f(w[2]), f(heading(look)), u32::MAX as u64, 0, 1, 0, f(-1.0), 0]); } else { call(IN_PLACE, &[a, b, self.act as u64, u32::MAX as u64, 0, 0, f(-1.0), 0]); }
+    }
+    fn put(&self, p: V, up: f32, look: [f32; 2]) { let w = world(p); let Id(a, b) = self.id; call(SET_POS, &[a, b, xy(w), f(w[2] + up), 0, 0, 1, f(0.)]); call(HEADING, &[a, b, f(heading(look))]); }
+    fn end(&mut self) { erase(&mut self.id, DELETE_PED); }
+    /// One step; true when the game made a person.
+    fn keep(&mut self, i: usize, wanted: bool, visit: u32, night: bool, him: V, s: &Settings) -> bool {
+        if self.id.valid() && !ours(self.id, self.key) { *self = Guest { turn: self.turn + 1, bad: self.bad, ..Guest::new() }; return false }
+        if self.bad > 6 { return false } let (at, look, does) = Guest::spot(i, s); let sits = does.sits(); let Id(a, b) = self.id;
+        match self.life {
+            Life::None => { if !wanted || self.ms() < 250 || !room::room(0) { return false } self.key = face(does, i, mix(visit, i as u32 * 3 + 1) as usize + self.bad as usize); call(REQUEST, &[self.key, 0]); self.go(Life::Loading); false }
+            Life::Loading => {
+                if !wanted { call(RELEASE, &[self.key]); self.go(Life::None); return false }
+                if !yes(LOADED, &[self.key]) { if self.ms() > 9000 { log(&format!("the model of place {i} does not come: {:016X}", self.key)); self.bad += 1; self.go(Life::None); } return false }
+                let w = world(at); let mut e = Id::default(); let ok = unsafe { spawnPed(self.key, Xyz(w[0], w[1], w[2] + 0.045, 0.), heading(look), &mut e) }; call(RELEASE, &[self.key]);
+                if ok == 0 || !e.valid() { room::refused("LegendaryVenues125"); self.go(Life::None); return true }
+                self.id = e; let Id(a, b) = e; call(DISPLAY, &[a, b, 0]); call(ALPHA, &[a, b, 0, 0]); call(BLOCK, &[a, b, 1]); if !sits { self.put(at, STAND, look); } self.alpha = 0; let n = act(i, self.turn, night); self.begin(i, n, s); self.until = stay(i, self.turn); self.go(Life::Coming); true }
+            Life::Coming => {
+                if yes(USING, &[a, b, self.act as u64]) && self.ms() > 700 { if !sits { let z = place(self.id).map_or(1.0, |p| p[2] - at[2]); self.put(at, if (z - 1.0).abs() < 0.3 { z } else { 1.0 }, look); call(FREEZE, &[a, b, 1]); } call(DISPLAY, &[a, b, 1]); self.alpha = if gap(him, at) < 26.0 { 0 } else { 254 }; self.go(Life::Shown); }
+                else if self.ms() > 6500 { log(&format!("guest {i} ({does:?}) does not begin {}", act(i, self.turn, night))); self.bad += 1; self.turn += 1; self.end(); self.go(Life::None); } false }
+            Life::Shown => {
+                if self.alpha < 255 { self.alpha = (self.ms() as i32 * 255 / 800).clamp(1, 255); call(ALPHA, &[a, b, self.alpha as u64, 0]); } if !wanted { self.go(Life::Going); return false }
+                if !self.again && self.ms() > 250 { self.again = true; if matches!(does, Does::Train | Does::Stretch) { let n = self.name; self.begin(i, n, s); } }      // putting them in their place stops what they had begun: they stood about for the first minute
+                if self.ms() as f32 > self.until * 1000.0 { self.turn += 1; self.until = stay(i, self.turn); let n = act(i, self.turn, night); self.begin(i, n, s); self.since = ago(1000); } false }
+            Life::Going => { let k = 255 - (self.ms() as i32 * 255 / 700).min(255); if k > 0 { call(ALPHA, &[a, b, k as u64, 0]); } else { self.end(); let (t, b) = (self.turn, self.bad); *self = Guest { turn: t, bad: b, ..Guest::new() }; } false }
+        }
+    }
+}

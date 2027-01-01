@@ -1,0 +1,60 @@
+{
+ "id": "standing-ovation",
+ "title": "Standing Ovation",
+ "cabinet": "Marquee",
+ "type": "ways",
+ "reels": 5,
+ "rows": 3,
+ "wild": "WILD",
+ "scatter": "ENCORE",
+ "pays": {
+  "MIC": [ 75, 230, 760 ],
+  "REC": [ 55, 170, 570 ],
+  "PICK": [ 50, 130, 380 ],
+  "A": [ 25, 75, 230 ],
+  "K": [ 25, 75, 230 ],
+  "Q": [ 15, 50, 190 ],
+  "J": [ 15, 50, 190 ],
+  "T": [ 10, 40, 150 ]
+ },
+ "scatterPays": {
+  "3": 2,
+  "4": 10,
+  "5": 50
+ },
+ "free": {
+  "spins": {
+   "3": 8,
+   "4": 12,
+   "5": 20
+  },
+  "retrigger": {
+   "3": 8,
+   "4": 12,
+   "5": 20
+  },
+  "mult": 2,
+  "cap": 60
+ },
+ "strips": [
+  [ "J", "A", "K", "T", "T", "Q", "T", "J", "J", "REC", "J", "T", "Q", "A", "A", "T", "J", "J", "A", "MIC", "Q", "ENCORE", "PICK", "REC", "REC", "K", "K", "PICK", "K", "MIC", "Q", "K", "T", "Q", "A", "PICK" ],
+  [ "REC", "PICK", "ENCORE", "Q", "REC", "A", "J", "WILD", "Q", "Q", "T", "T", "MIC", "T", "REC", "PICK", "PICK", "Q", "T", "K", "J", "K", "A", "A", "J", "MIC", "K", "J", "Q", "K", "K", "T", "J", "T", "WILD", "J", "A" ],
+  [ "ENCORE", "J", "J", "K", "WILD", "REC", "MIC", "J", "A", "K", "K", "T", "Q", "T", "Q", "A", "A", "J", "REC", "K", "A", "T", "T", "A", "Q", "PICK", "PICK", "MIC", "T", "Q", "Q", "WILD", "PICK", "Q", "T", "J" ],
+  [ "K", "REC", "A", "T", "J", "WILD", "Q", "T", "Q", "J", "T", "Q", "A", "REC", "MIC", "MIC", "T", "K", "K", "J", "Q", "T", "REC", "K", "J", "PICK", "K", "T", "ENCORE", "A", "PICK", "Q", "J", "A", "PICK", "WILD", "J" ],
+  [ "REC", "T", "MIC", "K", "Q", "PICK", "A", "T", "REC", "A", "K", "ENCORE", "Q", "J", "Q", "Q", "K", "A", "T", "K", "T", "J", "J", "PICK", "PICK", "A", "A", "MIC", "T", "T", "Q", "Q", "J", "J", "T", "REC" ] ],
+ "names": {
+  "MIC": "Microphone",
+  "REC": "Gold record",
+  "PICK": "Pick",
+  "A": "Ace",
+  "K": "King",
+  "Q": "Queen",
+  "J": "Jack",
+  "T": "Ten",
+  "WILD": "Legend crest (wild, reels 2 to 4)",
+  "ENCORE": "Encore (scatter)"
+ },
+ "cost": 88,
+ "levels": [ 1, 2, 3, 5, 10 ],
+ "denom": [ 0.01 ]
+}
